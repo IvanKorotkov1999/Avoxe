@@ -64,6 +64,14 @@ jobs:
           done
           touch runtime/.keep
 
+      # The FTP action requires the directory to end with a slash.
+      - name: Normalise server directory
+        id: target
+        if: github.ref_name == (vars.DEPLOY_BRANCH || 'main')
+        env:
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: echo "dir=${FTP_SERVER_DIR%/}/" >> "$GITHUB_OUTPUT"
+
       - name: Upload to reg.ru
         if: github.ref_name == (vars.DEPLOY_BRANCH || 'main')
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -73,7 +81,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           local-dir: backend/
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          server-dir: ${{ steps.target.outputs.dir }}
           exclude: |
             **/.git*
             **/.git*/**
