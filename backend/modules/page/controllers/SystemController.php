@@ -87,7 +87,7 @@ class SystemController extends Controller
         }
         $host = Yii::$app->request->hostInfo;
 
-        return "User-agent: *\nDisallow: /api/\nDisallow: /*?utm_\n\nSitemap: {$host}/sitemap.xml\n";
+        return "User-agent: *\nDisallow: /api/\nDisallow: /admin\nDisallow: /*?utm_\n\nSitemap: {$host}/sitemap.xml\n";
     }
 
     /** GET /sitemap.xml — published pages and projects. */

@@ -16,6 +16,7 @@ return yii\helpers\ArrayHelper::merge($common['config'], [
         'media' => app\modules\media\Module::class,
         'user' => app\modules\user\Module::class,
         'setting' => app\modules\setting\Module::class,
+        'admin' => app\modules\admin\Module::class,
     ],
     'components' => [
         'request' => [
@@ -26,6 +27,16 @@ return yii\helpers\ArrayHelper::merge($common['config'], [
             'parsers' => [
                 'application/json' => yii\web\JsonParser::class,
             ],
+        ],
+        'user' => [
+            'identityClass' => app\modules\user\models\User::class,
+            'loginUrl' => ['/admin/auth/login'],
+            'enableAutoLogin' => true,
+            'identityCookie' => ['name' => '_avoxe_identity', 'httpOnly' => true, 'sameSite' => 'Lax'],
+        ],
+        'session' => [
+            'name' => 'AVOXESESSID',
+            'cookieParams' => ['httponly' => true, 'samesite' => 'Lax'],
         ],
         'errorHandler' => [
             'errorAction' => 'page/default/error',
@@ -47,6 +58,10 @@ return yii\helpers\ArrayHelper::merge($common['config'], [
                 'api/health' => 'page/system/health',
                 'POST api/system/migrate' => 'page/system/migrate',
                 'POST api/lead' => 'lead/api/create',
+                'admin' => 'admin/dashboard/index',
+                'admin/<action:(login|logout|setup)>' => 'admin/auth/<action>',
+                'admin/<controller:[\w\-]+>' => 'admin/<controller>/index',
+                'admin/<controller:[\w\-]+>/<action:[\w\-]+>' => 'admin/<controller>/<action>',
                 'services' => 'service/default/index',
                 'services/<slug:[\w\-]+>' => 'service/default/view',
                 'projects' => 'project/default/index',
