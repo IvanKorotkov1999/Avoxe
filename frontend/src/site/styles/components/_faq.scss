@@ -1,0 +1,98 @@
+@use '../tokens' as *;
+
+.faq {
+  &__item {
+    border-bottom: 1px solid #444;
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+  &__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    min-height: 78px;
+    padding: 16px 17px 16px 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    color: var(--color-text);
+    transition:
+      color 0.3s var(--ease),
+      font-size 0.3s var(--ease);
+
+    &:hover {
+      color: #fff;
+    }
+  }
+  &__icon {
+    position: relative;
+    flex: none;
+    width: 32px;
+    height: 32px;
+
+    svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.25s var(--ease);
+    }
+    svg:last-child {
+      opacity: 0;
+    }
+  }
+  &__item.is-open &__question {
+    font-size: 22px;
+  }
+  &__item.is-open &__icon svg:first-child {
+    opacity: 0;
+  }
+  &__item.is-open &__icon svg:last-child {
+    opacity: 1;
+  }
+  &__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s var(--ease);
+  }
+  &__item.is-open &__panel {
+    grid-template-rows: 1fr;
+  }
+  &__answer {
+    overflow: hidden;
+    max-width: 865px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24.5px;
+    color: #d5d4cf;
+
+    > :last-child {
+      padding-bottom: 24px;
+    }
+  }
+  // Without JS every answer stays readable.
+  .no-js &__panel {
+    grid-template-rows: 1fr;
+  }
+
+  @include mobile {
+    &__question {
+      min-height: 64px;
+      padding-right: 0;
+      font-size: 16px;
+    }
+    &__item.is-open &__question {
+      font-size: 17px;
+    }
+    &__icon {
+      width: 28px;
+      height: 28px;
+    }
+    &__answer {
+      font-size: 14px;
+      line-height: 22px;
+    }
+  }
+}

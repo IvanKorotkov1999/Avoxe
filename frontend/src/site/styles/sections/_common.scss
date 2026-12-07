@@ -1,0 +1,256 @@
+@use '../tokens' as *;
+
+// Section heading: eyebrow + large title (+ optional intro text).
+.heading {
+  .eyebrow + .h2,
+  .eyebrow + .h1 {
+    margin-top: fluid(26, 18);
+  }
+  .text {
+    margin-top: fluid(28, 18);
+  }
+  @include mobile {
+    .eyebrow + .h2 {
+      margin-top: 14px;
+    }
+    .text {
+      margin-top: 16px;
+    }
+  }
+}
+
+// Two-column section: heading on the left, content on the right.
+.split {
+  display: grid;
+  grid-template-columns: 873fr 903fr;
+  align-items: start;
+
+  // Form / FAQ proportion.
+  &--wide {
+    grid-template-columns: 784fr 992fr;
+  }
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+  @include mobile {
+    row-gap: 28px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Lead (request) section
+// ---------------------------------------------------------------------------
+.lead-section {
+  padding-top: fluid(76, 56);
+  padding-bottom: fluid(75, 56);
+
+  &__text {
+    max-width: 493px;
+  }
+  .heading {
+    padding-top: 2px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// FAQ section
+// ---------------------------------------------------------------------------
+.faq-section {
+  padding-top: fluid(94, 64);
+  padding-bottom: fluid(66, 48);
+
+  &__text {
+    max-width: 504px;
+    color: #d5d4cf;
+    line-height: 24.5px;
+  }
+  .faq {
+    margin-top: -22px;
+  }
+  @include tablet-down {
+    .faq {
+      margin-top: 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Reviews (thank-you letters)
+// ---------------------------------------------------------------------------
+.reviews {
+  padding-top: fluid(113, 64);
+  padding-bottom: fluid(72, 48);
+
+  &__title {
+    max-width: fluid(1168, 780);
+  }
+  &__viewport {
+    margin-top: fluid(71, 40);
+    overflow: hidden;
+  }
+  &__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 3 * var(--reviews-gap)) / 4);
+    gap: var(--reviews-gap);
+    --reviews-gap: #{fluid(109, 32)};
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  &__item {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  &__scan {
+    display: block;
+    width: 100%;
+    aspect-ratio: 363 / 494;
+    cursor: zoom-in;
+
+    &::after {
+      display: none;
+    }
+    > svg {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 40px;
+      height: 40px;
+      transition: transform 0.3s var(--ease);
+    }
+    &:hover > svg {
+      transform: scale(1.15);
+    }
+    &:hover > img {
+      transform: scale(1.03);
+    }
+  }
+  &__num {
+    display: block;
+    margin-top: 25px;
+    letter-spacing: 1.3px;
+  }
+  &__name {
+    margin-top: 11px;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 26.25px;
+  }
+  &__date {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: var(--color-text-muted);
+  }
+
+  @include tablet {
+    &__track {
+      grid-auto-columns: calc((100% - 2 * var(--reviews-gap)) / 3);
+      --reviews-gap: 24px;
+    }
+  }
+  @include mobile {
+    &__track {
+      grid-auto-columns: 72%;
+      --reviews-gap: 16px;
+    }
+    &__viewport {
+      margin-right: calc(var(--gutter) * -1);
+    }
+    &__name {
+      font-size: 17px;
+      line-height: 22px;
+    }
+  }
+}
+
+// Numeric pager used by sliders and lists.
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: fluid(54, 32);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+
+  button,
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 26px;
+    height: 32px;
+    color: var(--color-text);
+    transition: color 0.3s var(--ease);
+
+    &:hover {
+      color: #fff;
+    }
+    &.is-active,
+    &[aria-current] {
+      color: var(--color-accent);
+    }
+    &[disabled] {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+  }
+  svg {
+    width: 9px;
+    height: 14px;
+  }
+  &__count {
+    min-width: 64px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-muted);
+    b {
+      font-weight: 500;
+      color: var(--color-accent);
+    }
+  }
+  @include mobile {
+    button,
+    a {
+      min-width: 44px;
+      height: 44px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Lightbox
+// ---------------------------------------------------------------------------
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.92);
+  cursor: zoom-out;
+
+  img {
+    max-width: 100%;
+    max-height: calc(100vh - 48px);
+    object-fit: contain;
+  }
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--color-text);
+  }
+}

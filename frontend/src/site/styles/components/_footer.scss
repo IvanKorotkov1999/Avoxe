@@ -1,0 +1,146 @@
+@use '../tokens' as *;
+
+.footer {
+  background: var(--color-bg-footer);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 21.6px;
+
+  &__inner {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 72px var(--gutter) 24px;
+  }
+  &__top {
+    display: grid;
+    grid-template-columns: 785fr 789fr 202fr;
+    padding-bottom: 34px;
+  }
+  &__logo svg {
+    width: 302px;
+    max-width: 100%;
+    height: auto;
+  }
+  &__about {
+    max-width: 309px;
+    margin-top: 22px;
+    color: #aaa;
+  }
+  &__title {
+    margin-bottom: 8px;
+    font-weight: 500;
+    line-height: 13px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #aaa;
+  }
+  &__links {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(6, auto);
+    justify-content: start;
+    column-gap: fluid(56, 28);
+  }
+  &__links a,
+  &__contacts a,
+  &__policy {
+    color: var(--color-text);
+    transition: color 0.3s var(--ease);
+    &:hover {
+      color: #fff;
+    }
+  }
+  &__contacts {
+    display: grid;
+    justify-items: start;
+  }
+  &__socials {
+    display: flex;
+    gap: 14px;
+    margin-top: 44px;
+
+    a {
+      display: block;
+      width: 26px;
+      height: 26px;
+      transition: opacity 0.3s var(--ease);
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  &__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 22px;
+    border-top: 1px solid #444;
+  }
+  &__copy {
+    font-size: 10px;
+    line-height: 14px;
+    color: #888;
+  }
+
+  @include tablet-down {
+    &__inner {
+      padding-top: 56px;
+    }
+    &__top {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 40px;
+    }
+    &__brand {
+      grid-column: 1 / -1;
+    }
+    &__socials {
+      margin-top: 24px;
+    }
+  }
+  @include mobile {
+    font-size: 14px;
+    line-height: 20px;
+
+    &__inner {
+      padding-top: 40px;
+    }
+    &__top {
+      grid-template-columns: 1fr;
+    }
+    &__logo svg {
+      width: 220px;
+    }
+    &__links {
+      grid-template-rows: repeat(7, auto);
+      column-gap: 32px;
+      grid-template-columns: 1fr 1fr;
+    }
+    &__links a,
+    &__contacts a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    &__socials a {
+      width: 44px;
+      height: 44px;
+      padding: 9px;
+    }
+    &__socials {
+      gap: 4px;
+      margin-left: -9px;
+    }
+    &__bottom {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+    }
+    &__policy {
+      font-size: 12px;
+    }
+  }
+}

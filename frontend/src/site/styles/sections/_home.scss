@@ -1,0 +1,630 @@
+@use '../tokens' as *;
+
+// ---------------------------------------------------------------------------
+// Hero
+// ---------------------------------------------------------------------------
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: fluid(740, 560);
+  padding: 80px var(--gutter);
+  overflow: hidden;
+  background: linear-gradient(118.5deg, #303330 0%, #1b1d1b 48%, #090909 100%);
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.65) 26%, rgba(0, 0, 0, 0.06) 50.5%);
+  }
+  &__content {
+    position: relative;
+    z-index: 2;
+    padding-top: fluid(46, 20);
+  }
+  &__eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  &__title {
+    margin-top: fluid(14, 10);
+    margin-left: -0.03em;
+  }
+  &__text {
+    max-width: 752px;
+    margin-top: fluid(22, 16);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24.5px;
+  }
+  &__cta {
+    margin-top: fluid(39, 24);
+  }
+
+  @include tablet-down {
+    min-height: 520px;
+    &::before {
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.72) 30%, rgba(0, 0, 0, 0.25) 100%);
+    }
+  }
+  @include mobile {
+    align-items: flex-end;
+    min-height: min(640px, calc(100svh - var(--header-height)));
+    padding: 48px var(--gutter) 40px;
+
+    &::before {
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.45) 100%);
+    }
+    &__bg {
+      object-position: 62% center;
+    }
+    &__eyebrow {
+      font-size: 10px;
+    }
+    &__text {
+      font-size: 15px;
+      line-height: 22px;
+    }
+    &__cta {
+      width: 100%;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// "Everything in one hands"
+// ---------------------------------------------------------------------------
+.about {
+  padding-top: fluid(78, 56);
+  padding-bottom: fluid(53, 40);
+
+  &__title {
+    margin-left: -0.1em;
+  }
+  &__body {
+    padding-top: fluid(0, 0);
+    margin-top: -9px;
+  }
+  &__body .text {
+    max-width: 626px;
+    & + .text {
+      margin-top: 10px;
+    }
+  }
+  &__points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 24px;
+    margin-top: fluid(18, 16);
+    padding-top: 16px;
+    border-top: 1px solid var(--color-line);
+  }
+  &__point {
+    .feature__text {
+      max-width: 222px;
+    }
+    .feature__title {
+      margin-top: 22px;
+      font-size: 16px;
+      line-height: 18.85px;
+    }
+    .feature__text {
+      margin-top: 17px;
+      line-height: 16.5px;
+    }
+  }
+
+  @include tablet-down {
+    &__body {
+      margin-top: 0;
+    }
+  }
+  @include mobile {
+    &__points {
+      grid-template-columns: 1fr;
+      row-gap: 20px;
+    }
+    &__point {
+      max-width: none;
+      .feature__title {
+        margin-top: 8px;
+      }
+      .feature__text {
+        margin-top: 6px;
+        line-height: 20px;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Projects teaser
+// ---------------------------------------------------------------------------
+.home-projects {
+  padding-top: fluid(63, 48);
+  padding-bottom: fluid(56, 40);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 750fr 499fr 499fr;
+    gap: 14px;
+    margin-top: fluid(60, 32);
+  }
+  .section__more {
+    margin-top: fluid(56, 32);
+  }
+
+  @include tablet {
+    &__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .project-card:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @include mobile {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.project-card {
+  display: block;
+  height: fluid(457, 340);
+
+  &__body {
+    position: absolute;
+    z-index: 1;
+    left: fluid(29, 20);
+    right: fluid(29, 20);
+    bottom: fluid(24, 18);
+  }
+  &__num {
+    letter-spacing: 1.3px;
+  }
+  &__title {
+    margin-top: 11px;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 26.25px;
+  }
+  &__text {
+    max-width: 572px;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    color: var(--color-text-muted);
+  }
+  &__arrow {
+    margin-top: 22px;
+    font-size: 18px;
+    color: var(--color-text-muted);
+  }
+  &:hover {
+    > img {
+      transform: scale(1.04);
+    }
+    .icon-arrow {
+      transform: translate(3px, -3px);
+      color: #fff;
+    }
+  }
+
+  @include mobile {
+    height: 320px;
+    &__title {
+      font-size: 18px;
+    }
+    &__text {
+      margin-top: 10px;
+    }
+    &__arrow {
+      margin-top: 12px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Services teaser
+// ---------------------------------------------------------------------------
+.home-services {
+  padding-top: fluid(97, 64);
+  padding-bottom: fluid(72, 48);
+
+  &__text {
+    max-width: 536px;
+    font-weight: 400;
+  }
+  &__devices {
+    width: fluid(592, 380);
+    max-width: none;
+    margin-top: fluid(38, 24);
+    margin-left: fluid(-65, -40);
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+  }
+  .section__more {
+    margin-top: fluid(57, 32);
+  }
+
+  @include tablet-down {
+    &__devices {
+      display: none;
+    }
+  }
+}
+
+.service-list {
+  margin-top: 6px;
+  border-top: 1px solid #444;
+
+  @include tablet-down {
+    margin-top: 0;
+  }
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 72px 150px 1fr auto;
+  align-items: center;
+  column-gap: 0;
+  min-height: 137px;
+  padding: 16px 10px 16px 0;
+  border-bottom: 1px solid #393939;
+  transition: background-color 0.3s var(--ease);
+
+  &__thumb {
+    width: 150px;
+    height: 104px;
+  }
+  &__body {
+    padding: 0 24px 0 18px;
+  }
+  &__title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 22px;
+  }
+  &__text {
+    max-width: 482px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 20.4px;
+    color: var(--color-text-muted);
+  }
+  &__arrow {
+    font-size: 18px;
+  }
+  &:hover {
+    background: rgba(255, 255, 255, 0.025);
+    .service-row__thumb > img {
+      transform: scale(1.06);
+    }
+    .icon-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: 28px 96px 1fr;
+    min-height: 0;
+    padding: 14px 0;
+
+    &__thumb {
+      width: 96px;
+      height: 68px;
+    }
+    &__body {
+      padding: 0 0 0 14px;
+    }
+    &__title {
+      font-size: 15px;
+      line-height: 19px;
+    }
+    &__text {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 18px;
+    }
+    &__arrow {
+      display: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Turnkey cycle (8 stages)
+// ---------------------------------------------------------------------------
+.cycle {
+  padding-top: fluid(51, 40);
+  padding-bottom: fluid(35, 32);
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  &__note {
+    max-width: 444px;
+    padding-bottom: fluid(30, 12);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 23.8px;
+    text-align: right;
+    color: var(--color-text-muted);
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: fluid(30, 24);
+    padding-top: 9px;
+    border-top: 1px solid var(--color-text);
+  }
+  &__stage {
+    min-height: 160px;
+    padding: 18px 24px 24px 0;
+    border-bottom: 1px solid #393939;
+
+    &:nth-child(n + 5) {
+      margin-top: 4px;
+    }
+  }
+  &__label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 13px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .feature__title {
+    margin-top: 28px;
+  }
+  .feature__text {
+    max-width: 310px;
+    margin-top: 20px;
+  }
+  .section__more {
+    margin-top: fluid(41, 28);
+  }
+
+  @include tablet-down {
+    &__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    &__note {
+      padding-bottom: 0;
+      text-align: left;
+    }
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    &__stage:nth-child(n + 5) {
+      margin-top: 0;
+    }
+  }
+  @include mobile {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+    &__stage {
+      min-height: 0;
+      padding: 18px 0;
+    }
+    .feature__title {
+      margin-top: 12px;
+    }
+    .feature__text {
+      max-width: none;
+      margin-top: 8px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Own production
+// ---------------------------------------------------------------------------
+.production {
+  display: grid;
+  grid-template-columns: 954fr 822fr;
+  align-items: start;
+  padding-top: fluid(76, 56);
+  padding-bottom: fluid(40, 40);
+
+  &__image {
+    width: 95.2%;
+    margin-left: 1.1%;
+    aspect-ratio: 908 / 605;
+    object-fit: cover;
+  }
+  &__body {
+    padding-top: 1px;
+  }
+  .eyebrow + .h2 {
+    margin-top: fluid(22, 16);
+  }
+  &__text {
+    margin-top: fluid(22, 16);
+  }
+  &__list {
+    margin-top: fluid(20, 16);
+    border-top: 1px solid var(--color-line);
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: 47px 1fr auto;
+    align-items: center;
+    min-height: 70.8px;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+    transition: background-color 0.3s var(--ease);
+
+    .num {
+      align-self: start;
+      margin-top: 6px;
+    }
+    .feature__title {
+      line-height: 22px;
+    }
+    .feature__text {
+      margin-top: 3px;
+      line-height: 19.8px;
+    }
+    .icon-arrow {
+      font-size: 18px;
+    }
+    &:hover {
+      background: rgba(255, 255, 255, 0.025);
+      .icon-arrow {
+        transform: translate(3px, -3px);
+      }
+    }
+  }
+  .section__more {
+    margin-top: fluid(33, 28);
+  }
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+    &__image {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+  }
+  @include mobile {
+    &__row {
+      grid-template-columns: 32px 1fr;
+      .icon-arrow {
+        display: none;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// For architects and designers
+// ---------------------------------------------------------------------------
+.partners-teaser {
+  display: grid;
+  grid-template-columns: 789fr 987fr;
+  align-items: start;
+  padding-top: fluid(107, 64);
+  padding-bottom: fluid(67, 48);
+
+  &__text {
+    max-width: 589px;
+    line-height: 25.2px;
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+    row-gap: 22px;
+    border-top: 1px solid var(--color-line);
+  }
+  &__item {
+    min-height: 111.4px;
+    padding: 21px 0 16px;
+    border-bottom: 1px solid #353535;
+
+    &:nth-child(n + 3) {
+      padding-top: 1px;
+    }
+    .feature__title {
+      margin-top: 20px;
+      line-height: 22px;
+    }
+    .feature__text {
+      margin-top: 8px;
+    }
+  }
+  .section__more {
+    margin-top: fluid(62, 32);
+  }
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+  @include mobile {
+    row-gap: 28px;
+    &__grid {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+    }
+    &__item {
+      min-height: 0;
+      padding: 16px 0 !important;
+      .feature__title {
+        margin-top: 8px;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Catalogue banner
+// ---------------------------------------------------------------------------
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: fluid(465, 320);
+  padding: 48px var(--gutter);
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    // The mockup shows the photo zoomed in on the seats.
+    object-position: center 59%;
+    transform: scale(1.21);
+  }
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 25%, rgba(0, 0, 0, 0) 97%);
+  }
+  &__content {
+    position: relative;
+    z-index: 2;
+    margin-left: 54.1%;
+    padding-top: fluid(18, 0);
+  }
+  .link-arrow {
+    margin-top: fluid(34, 20);
+  }
+
+  @include tablet-down {
+    &__content {
+      margin-left: 0;
+    }
+  }
+  @include mobile {
+    align-items: flex-end;
+    min-height: 360px;
+  }
+}
