@@ -1,0 +1,69 @@
+// Design tokens taken from the Figma mockups (desktop artboard is 1920px wide).
+@use 'sass:math';
+
+$bp-tablet: 768px;
+$bp-desktop: 1280px;
+$design-width: 1920;
+
+@mixin mobile {
+  @media (max-width: #{$bp-tablet - 1px}) {
+    @content;
+  }
+}
+@mixin tablet-down {
+  @media (max-width: #{$bp-desktop - 1px}) {
+    @content;
+  }
+}
+@mixin tablet {
+  @media (min-width: $bp-tablet) and (max-width: #{$bp-desktop - 1px}) {
+    @content;
+  }
+}
+@mixin desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+// A size that follows the viewport on desktop: equals $px on the 1920 artboard,
+// shrinks proportionally down to $min and never grows past $px.
+@function fluid($px, $min: null) {
+  @if $min == null {
+    $min: math.round($px * 0.667);
+  }
+  @return clamp(#{$min}px, #{math.div($px, $design-width) * 100}vw, #{$px}px);
+}
+
+:root {
+  --color-bg: #080808;
+  --color-bg-alt: #101010;
+  --color-bg-card: #111;
+  --color-bg-footer: #181917;
+  --color-text: #c8c8c8;
+  --color-text-soft: #b7b7b7;
+  --color-text-muted: #9b9b9b;
+  --color-text-faint: #777;
+  --color-accent: #1d5cb7;
+  --color-gold: #d3c2a8;
+  --color-line: #3b3b3b;
+  --color-line-soft: #303030;
+  --color-line-strong: #777;
+  --color-card-border: #2c2c2c;
+  --color-error: #e0705f;
+
+  --font: 'Montserrat Variable', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --gutter: #{fluid(72, 40)};
+  --header-height: 76px;
+  --radius: 10px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  @include tablet-down {
+    --gutter: 32px;
+    --header-height: 64px;
+  }
+  @include mobile {
+    --gutter: 20px;
+  }
+}

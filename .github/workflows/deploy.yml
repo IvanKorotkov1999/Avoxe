@@ -47,6 +47,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         env:
           COOKIE_VALIDATION_KEY: ${{ secrets.COOKIE_VALIDATION_KEY }}
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
           DB_HOST: ${{ vars.DB_HOST }}
           DB_NAME: ${{ secrets.DB_NAME }}
           DB_USER: ${{ secrets.DB_USER }}
@@ -57,7 +58,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         working-directory: backend
         run: |
-          for dir in config controllers runtime vendor; do
+          for dir in components config helpers migrations modules runtime vendor views; do
             echo 'Require all denied' > "$dir/.htaccess"
           done
           touch runtime/.keep
@@ -80,3 +81,14 @@ jobs:
             config/local.example.php
             runtime/logs/**
             runtime/cache/**
+            storage/leads/**
+            web/uploads/**
+
+      - name: Apply database migrations
+        if: github.ref == 'refs/heads/main' && vars.SITE_URL != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 120 \
+            -X POST -H "X-Deploy-Token: ${DEPLOY_TOKEN}" "${SITE_URL%/}/api/system/migrate"

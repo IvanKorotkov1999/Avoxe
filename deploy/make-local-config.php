@@ -9,7 +9,7 @@ if ($key === '') {
     exit(1);
 }
 
-$config = ['cookieValidationKey' => $key];
+$config = ['cookieValidationKey' => $key, 'deployToken' => getenv('DEPLOY_TOKEN') ?: ''];
 
 $dbName = getenv('DB_NAME') ?: '';
 if ($dbName !== '') {

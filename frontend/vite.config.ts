@@ -1,18 +1,19 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-export default defineConfig(({ command }) => ({
+// The public site is rendered by Yii2; Vite only builds the assets.
+// Entries are resolved on the PHP side through the generated manifest.
+export default defineConfig({
   plugins: [vue()],
-  // The production build is served by Yii from backend/web/dist.
-  base: command === 'build' ? '/dist/' : '/',
+  base: '/dist/',
   build: {
     outDir: '../backend/web/dist',
     emptyOutDir: true,
-  },
-  server: {
-    proxy: {
-      // Local backend: YII_DEBUG=1 php -S localhost:8080 -t backend/web
-      '/api': 'http://localhost:8080',
+    manifest: true,
+    rollupOptions: {
+      input: {
+        site: 'src/site/main.ts',
+      },
     },
   },
-}))
+})

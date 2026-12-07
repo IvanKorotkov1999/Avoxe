@@ -3,3 +3,5 @@
 !/runtime/.gitignore
 /config/local.php
 /web/dist/
+/web/uploads/*
+!/web/uploads/.gitignore
