@@ -47,6 +47,8 @@ return yii\helpers\ArrayHelper::merge($common['config'], [
                 'api/health' => 'page/system/health',
                 'POST api/system/migrate' => 'page/system/migrate',
                 'POST api/lead' => 'lead/api/create',
+                'services' => 'service/default/index',
+                'services/<slug:[\w\-]+>' => 'service/default/view',
                 'projects' => 'project/default/index',
                 'projects/<slug:[\w\-]+>' => 'project/default/view',
                 // Any other address is a CMS page looked up by its slug.

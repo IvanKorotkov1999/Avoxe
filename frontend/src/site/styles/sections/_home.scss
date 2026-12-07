@@ -452,6 +452,14 @@
     margin-left: 1.1%;
     aspect-ratio: 908 / 605;
     object-fit: cover;
+
+    // Illustrations of the service pages keep their own proportions.
+    &--contain {
+      width: 88%;
+      margin: fluid(70, 0) 0 0 1.5%;
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
   }
   &__body {
     padding-top: 1px;

@@ -4,17 +4,24 @@
  * "Own production" section: photo on the left, list of product directions on the right.
  *
  * @var yii\web\View $this
- * @var object $block   Label, Title, Text, LinkText, LinkUrl, Items[Title, Text, Url]
+ * @var object $block       Label, Title, Text, LinkText, LinkUrl, Items[Title, Text, Url]
+ * @var string $image       optional file in frontend/public/img (default: the recliner)
+ * @var string $imageAlt    optional alt text
+ * @var float $imageOpacity optional opacity of the photo
+ * @var string $titleClass  optional size modifier of the title
  */
 
 use app\helpers\Ui;
 use yii\helpers\Html;
+$image ??= 'production-recliner.webp';
+$imageAlt ??= 'Кресла-реклайнеры AVOXE CINEMA';
+$titleClass ??= 'h2--68';
 ?>
 <section class="section production">
-    <img class="production__image" src="<?= Ui::staticUrl('production-recliner.webp') ?>" alt="Кресла-реклайнеры AVOXE CINEMA" width="1536" height="1024" loading="lazy" data-reveal>
+    <img class="production__image<?= $image === 'production-recliner.webp' ? '' : ' production__image--contain' ?>" src="<?= Ui::staticUrl($image) ?>" alt="<?= Html::encode($imageAlt) ?>" loading="lazy" data-reveal<?= isset($imageOpacity) ? ' style="opacity: ' . $imageOpacity . '"' : '' ?>>
     <div class="production__body" data-reveal>
         <p class="eyebrow"><?= Html::encode($block->Label) ?></p>
-        <h2 class="h2 h2--68"><?= Ui::lines($block->Title) ?></h2>
+        <h2 class="h2 <?= $titleClass ?>"><?= Ui::lines($block->Title) ?></h2>
         <p class="text production__text"><?= Html::encode($block->Text) ?></p>
         <ul class="production__list">
             <?php foreach ($block->Items as $index => $item): ?>

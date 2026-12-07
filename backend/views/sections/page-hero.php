@@ -9,6 +9,8 @@
  * @var string $image      file name in frontend/public/img
  * @var array $crumbs      [[label, url|null], ...] without the home page
  * @var string $position   optional CSS object-position of the photo
+ * @var float $zoom        optional zoom of the photo (1 = fit)
+ * @var array $shade       optional [start %, end opacity] of the left-to-right shade
  */
 
 use app\helpers\Ui;
@@ -28,9 +30,15 @@ $schema = [
     ]), $trail, array_keys($trail)),
 ];
 $last = count($trail) - 1;
+$style = array_filter([
+    'object-position' => $position ?? null,
+    'transform' => isset($zoom) ? "scale({$zoom})" : null,
+    'transform-origin' => isset($zoom) ? ($position ?? null) : null,
+]);
+$shadeStyle = isset($shade) ? "--shade-from: {$shade[0]}%; --shade-end: {$shade[1]}" : null;
 ?>
-<section class="hero hero--inner">
-    <img class="hero__bg" src="<?= Ui::staticUrl($image) ?>" alt="" fetchpriority="high"<?= isset($position) ? ' style="object-position: ' . Html::encode($position) . '"' : '' ?>>
+<section class="hero hero--inner"<?= $shadeStyle ? ' style="' . $shadeStyle . '"' : '' ?>>
+    <img class="hero__bg" src="<?= Ui::staticUrl($image) ?>" alt="" fetchpriority="high"<?= $style ? ' style="' . Html::encode(Html::cssStyleFromArray($style)) . '"' : '' ?>>
     <div class="hero__content">
         <nav class="crumbs" aria-label="Хлебные крошки">
             <ol>
@@ -46,7 +54,7 @@ $last = count($trail) - 1;
             </ol>
         </nav>
         <h1 class="h1 hero__title"><?= Ui::lines($title) ?></h1>
-        <p class="hero__text"><?= Html::encode($block->Text) ?></p>
+        <p class="hero__text"><?= Ui::lines($block->Text) ?></p>
         <?= Ui::button($block->LinkText, $block->LinkUrl, ['class' => 'btn--hero btn--underline hero__cta']) ?>
     </div>
     <script type="application/ld+json"><?= Json::htmlEncode($schema) ?></script>

@@ -1,0 +1,327 @@
+@use '../tokens' as *;
+
+// ---------------------------------------------------------------------------
+// Services: chips + grid of cover cards
+// ---------------------------------------------------------------------------
+.services {
+  padding-top: fluid(64, 48);
+  padding-bottom: fluid(83, 48);
+
+  .eyebrow + .h2 {
+    margin-top: fluid(15, 12);
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: fluid(46, 16) fluid(83, 16);
+    margin-top: fluid(48, 28);
+  }
+  @include mobile {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 15px;
+  margin-top: fluid(29, 20);
+
+  @include desktop {
+    justify-content: space-between;
+    column-gap: 8px;
+  }
+  @include mobile {
+    flex-wrap: nowrap;
+    margin-right: calc(var(--gutter) * -1);
+    margin-left: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 35px;
+  padding: 0 clamp(8px, 0.62vw, 12px);
+  border: 1px solid var(--color-text-muted);
+  border-radius: 5px;
+  color: var(--color-text-muted);
+  font-size: clamp(11px, 0.73vw, 14px);
+  font-weight: 500;
+  line-height: 17px;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+
+  &:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
+  }
+  &.is-active {
+    padding: 0 clamp(14px, 1.5vw, 29px);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  @include tablet-down {
+    height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}
+
+.project-card--service {
+  height: fluid(372, 280);
+
+  > img {
+    transform: scale(var(--zoom, 1));
+  }
+  &:hover > img {
+    transform: scale(calc(var(--zoom, 1) * 1.04));
+  }
+  .project-card__body {
+    left: fluid(43, 20);
+    right: fluid(40, 20);
+    bottom: fluid(22, 16);
+  }
+  .project-card__title {
+    margin-top: 4px;
+    font-size: 18px;
+    line-height: 21.9px;
+  }
+  .project-card__text {
+    max-width: none;
+    margin-top: 18px;
+    font-weight: 500;
+    line-height: 20.4px;
+  }
+  .project-card__arrow {
+    margin-top: 14px;
+  }
+  @include mobile {
+    height: 300px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// "Simple steps": heading on the left, 2x2 list on the right
+// ---------------------------------------------------------------------------
+.steps {
+  display: grid;
+  grid-template-columns: 873fr 903fr;
+  align-items: start;
+  padding-top: 0;
+  padding-bottom: fluid(98, 56);
+
+  .eyebrow + .h2 {
+    margin-top: fluid(13, 12);
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: fluid(34, 20);
+    margin-top: fluid(25, 0);
+    border-top: 1px solid #393939;
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: 47px 1fr;
+    align-items: start;
+    min-height: 106px;
+    padding: 28px 0 20px;
+    border-bottom: 1px solid #393939;
+
+    .num {
+      margin-top: 3px;
+    }
+    .feature__title {
+      font-size: 18px;
+      line-height: 21.6px;
+    }
+    .feature__text {
+      margin-top: 2px;
+      line-height: 20.4px;
+    }
+  }
+  // The mockup numbers the steps by columns.
+  @include desktop {
+    &__grid {
+      grid-auto-flow: column;
+      grid-template-rows: auto auto;
+    }
+  }
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+  @include mobile {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+    &__item {
+      min-height: 0;
+      padding: 18px 0;
+    }
+  }
+}
+
+.banner--services {
+  .banner__bg {
+    object-position: center 58%;
+    transform: scale(1.21);
+  }
+  .banner__content {
+    padding-top: 0;
+  }
+  .banner__cta {
+    margin-top: fluid(18, 16);
+    height: 55px;
+  }
+  @include tablet-down {
+    .banner__content {
+      margin-left: 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Illustration + numbered list (documents, system components)
+// ---------------------------------------------------------------------------
+.feature-list {
+  padding-top: fluid(102, 56);
+  padding-bottom: fluid(84, 48);
+
+  &__body {
+    display: grid;
+    grid-template-columns: 853fr 923fr;
+    align-items: center;
+    margin-top: fluid(4, 24);
+  }
+  &__image {
+    width: 86.3%;
+    max-height: 520px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: 47px 1fr;
+    align-items: start;
+    padding: 22px 0 23px;
+    border-bottom: 1px solid #333;
+
+    &:first-child {
+      padding-top: 2px;
+    }
+    &:last-child {
+      border-bottom: 0;
+    }
+    .num {
+      margin-top: 4px;
+    }
+    .feature__title {
+      font-size: 18px;
+      line-height: 21.9px;
+    }
+    .feature__text {
+      margin-top: 2px;
+      line-height: 19.8px;
+    }
+  }
+
+  &--tall {
+    padding-bottom: 0;
+
+    .feature-list__body {
+      align-items: end;
+      margin-top: fluid(60, 24);
+    }
+    .feature-list__image {
+      width: 85.6%;
+      max-height: none;
+      margin-left: 1.6%;
+      aspect-ratio: 730 / 760;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .feature-list__items {
+      align-self: center;
+      padding-bottom: fluid(120, 32);
+    }
+  }
+
+  @include tablet-down {
+    &__body {
+      grid-template-columns: 1fr;
+      row-gap: 32px;
+    }
+    &__image {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    &--tall .feature-list__image {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      order: 2;
+    }
+    &--tall .feature-list__items {
+      padding-bottom: 0;
+    }
+  }
+  @include mobile {
+    &__item {
+      grid-template-columns: 32px 1fr;
+      padding: 16px 0;
+    }
+  }
+}
+
+// Stages shown as one row (3-4 items).
+.cycle__grid--single {
+  border-top-color: #444;
+
+  .cycle__stage {
+    border-bottom: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Brand logos
+// ---------------------------------------------------------------------------
+.brands {
+  padding-top: fluid(121, 56);
+  padding-bottom: fluid(127, 56);
+
+  &__list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px 40px;
+    margin-top: fluid(92, 40);
+
+    img {
+      width: auto;
+      max-width: 100%;
+    }
+  }
+  @include tablet-down {
+    &__list {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 28px 48px;
+      img {
+        transform: scale(0.85);
+        transform-origin: left center;
+      }
+    }
+  }
+}
