@@ -224,29 +224,7 @@ $paragraphs = static fn (string $text): array => array_filter(array_map('trim', 
     <div class="section__more"><?= Ui::linkArrow($cycle->LinkText, $cycle->LinkUrl) ?></div>
 </section>
 
-<section class="section production">
-    <img class="production__image" src="<?= Ui::staticUrl('production-recliner.webp') ?>" alt="Кресла-реклайнеры AVOXE CINEMA" width="1536" height="1024" loading="lazy" data-reveal>
-    <div class="production__body" data-reveal>
-        <p class="eyebrow"><?= Html::encode($production->Label) ?></p>
-        <h2 class="h2 h2--68"><?= Ui::lines($production->Title) ?></h2>
-        <p class="text production__text"><?= Html::encode($production->Text) ?></p>
-        <ul class="production__list">
-            <?php foreach ($production->Items as $index => $item): ?>
-                <li>
-                    <a class="production__row" href="<?= Html::encode($item['Url'] ?? $production->LinkUrl) ?>">
-                        <span class="num"><?= Ui::num($index + 1) ?></span>
-                        <span>
-                            <span class="feature__title" style="display:block"><?= Html::encode($item['Title']) ?></span>
-                            <span class="feature__text" style="display:block"><?= Html::encode($item['Text']) ?></span>
-                        </span>
-                        <?= Ui::arrow() ?>
-                    </a>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-        <div class="section__more"><?= Ui::linkArrow($production->LinkText, $production->LinkUrl) ?></div>
-    </div>
-</section>
+<?= $this->render('@app/views/sections/production', ['block' => $production]) ?>
 
 <section class="section section--alt partners-teaser">
     <div class="heading" data-reveal>

@@ -1,0 +1,180 @@
+@use '../tokens' as *;
+
+// ---------------------------------------------------------------------------
+// Hero of inner pages: breadcrumbs above the title, longer shade over the photo
+// ---------------------------------------------------------------------------
+.hero--inner {
+  &::before {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.65) 53.5%, rgba(0, 0, 0, 0.06) 97%);
+  }
+  @include tablet {
+    &::before {
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 0.25) 100%);
+    }
+  }
+  @include mobile {
+    &::before {
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.45) 100%);
+    }
+  }
+}
+
+.crumbs {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  li + li::before {
+    content: '＞';
+    margin: 0 0.35em;
+  }
+  a {
+    color: var(--color-text-muted);
+    transition: color 0.3s var(--ease);
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+  @include mobile {
+    font-size: 10px;
+    a {
+      display: inline-block;
+      padding: 15px 0;
+      margin: -15px 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Projects list
+// ---------------------------------------------------------------------------
+.projects {
+  padding-top: fluid(68, 48);
+  padding-bottom: fluid(78, 48);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: fluid(51, 16) fluid(50, 16);
+    margin-top: fluid(49, 32);
+  }
+  .pager {
+    margin-top: fluid(78, 32);
+  }
+  @include mobile {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.project-card--wide {
+  .project-card__body {
+    left: fluid(40, 20);
+    right: fluid(40, 20);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// "Find your scenario": links to services in two columns
+// ---------------------------------------------------------------------------
+.scenarios {
+  padding-top: fluid(76, 56);
+  padding-bottom: fluid(54, 40);
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  &__note {
+    max-width: 280px;
+    padding-bottom: fluid(30, 12);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    text-align: right;
+    color: var(--color-text-muted);
+  }
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: fluid(34, 24);
+    margin-top: fluid(38, 24);
+    border-top: 1px solid var(--color-line);
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: 47px 1fr auto;
+    align-items: start;
+    min-height: 86px;
+    padding: 19px 2px 16px 0;
+    border-bottom: 1px solid #333;
+    transition: background-color 0.3s var(--ease);
+
+    .num {
+      margin-top: 3px;
+    }
+    .icon-arrow {
+      margin-top: 6px;
+      font-size: 18px;
+    }
+    &:hover {
+      background: rgba(255, 255, 255, 0.025);
+      .icon-arrow {
+        transform: translate(3px, -3px);
+      }
+    }
+  }
+  &__title {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19px;
+  }
+  &__text {
+    display: block;
+    margin-top: 11px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 15px;
+    color: var(--color-text-muted);
+  }
+  .section__more {
+    margin-top: fluid(50, 28);
+  }
+
+  @include tablet-down {
+    &__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    &__note {
+      max-width: 480px;
+      padding-bottom: 0;
+      text-align: left;
+    }
+  }
+  @include mobile {
+    &__list {
+      grid-template-columns: 1fr;
+    }
+    &__row {
+      grid-template-columns: 32px 1fr;
+      .icon-arrow {
+        display: none;
+      }
+    }
+    &__text {
+      line-height: 18px;
+    }
+  }
+}
