@@ -2,6 +2,7 @@
 
 namespace app\modules\lead\controllers;
 
+use app\modules\lead\services\LeadNotifier;
 use app\modules\lead\services\LeadService;
 use Yii;
 use yii\web\Controller;
@@ -48,6 +49,8 @@ class ApiController extends Controller
                 'errors' => $errors,
             ];
         }
+
+        (new LeadNotifier())->notify($lead);
 
         return ['success' => true];
     }

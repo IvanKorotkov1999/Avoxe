@@ -42,6 +42,8 @@ return yii\helpers\ArrayHelper::merge($common['config'], [
             'enableStrictParsing' => true,
             'rules' => [
                 '' => 'page/default/home',
+                'robots.txt' => 'page/system/robots',
+                'sitemap.xml' => 'page/system/sitemap',
                 'api/health' => 'page/system/health',
                 'POST api/system/migrate' => 'page/system/migrate',
                 'POST api/lead' => 'lead/api/create',

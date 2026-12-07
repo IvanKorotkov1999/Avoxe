@@ -7,6 +7,8 @@ import { initReveal } from './behaviors/reveal'
 import { initSliders } from './behaviors/slider'
 import { initLightbox } from './behaviors/lightbox'
 import { rememberSource } from './behaviors/source'
+import { initAnalytics } from './behaviors/analytics'
+import { initCookieNotice, initMessenger } from './behaviors/widgets'
 import { mountIslands } from './islands'
 
 document.documentElement.classList.replace('no-js', 'js')
@@ -18,3 +20,6 @@ initSliders()
 initLightbox()
 initReveal()
 mountIslands()
+initMessenger()
+initCookieNotice()
+initAnalytics()

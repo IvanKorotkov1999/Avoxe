@@ -38,6 +38,8 @@ return [
         'params' => [
             // Shared secret of the deploy workflow (see SystemController::actionMigrate).
             'deployToken' => $local['deployToken'] ?? '',
+            // Only this host is open to search engines; any other (dev, technical) is closed.
+            'productionHost' => 'avoxecinema.ru',
         ],
         'aliases' => [
             '@uploads' => dirname(__DIR__) . '/web/uploads',
