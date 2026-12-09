@@ -22,6 +22,7 @@ $menu = [
     ['project', 'Проекты', ['/admin/project/index']],
     ['review', 'Отзывы', ['/admin/review/index']],
     ['faq', 'Вопросы и ответы', ['/admin/faq/index']],
+    ['menu', 'Меню сайта', ['/admin/menu/index']],
 ];
 if ($user->isAdmin()) {
     $menu[] = null;
@@ -42,7 +43,11 @@ if ($user->isAdmin()) {
 <body>
 <div class="shell">
     <aside class="side">
-        <div class="side__logo">AVOXE CINEMA<small>Управление сайтом</small></div>
+        <div class="side__top">
+            <div class="side__logo">AVOXE CINEMA<small>Управление сайтом</small></div>
+            <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="side-menu"><span></span></button>
+        </div>
+        <div class="side__menu" id="side-menu">
         <nav>
             <?php foreach ($menu as $item): ?>
                 <?php if ($item === null): ?>
@@ -61,6 +66,7 @@ if ($user->isAdmin()) {
             <?= Html::beginForm(['/admin/auth/logout']) ?><button class="linkbtn" type="submit">Выйти</button><?= Html::endForm() ?>
             <div style="margin-top:8px"><a href="/" target="_blank" rel="noopener">Открыть сайт ↗</a></div>
         </div>
+        </div>
     </aside>
     <main class="main">
         <?php foreach (Yii::$app->session->getAllFlashes(true) as $type => $messages): ?>
@@ -72,6 +78,10 @@ if ($user->isAdmin()) {
     </main>
 </div>
 <script>
+document.querySelector('.burger').addEventListener('click', function () {
+    var open = document.querySelector('.side').classList.toggle('is-open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
 document.addEventListener('submit', function (e) {
     var q = e.target.getAttribute('data-confirm');
     if (q && !confirm(q)) e.preventDefault();

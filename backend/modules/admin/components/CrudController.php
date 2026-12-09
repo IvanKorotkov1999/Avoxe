@@ -47,8 +47,18 @@ abstract class CrudController extends AdminController
         return [];
     }
 
+    /** Runs right before a new record is stored, once everything has been validated. */
+    protected function beforeInsert(ActiveRecord $model, array $data): void
+    {
+    }
+
     protected function afterSave(ActiveRecord $model, bool $isNew): void
     {
+    }
+
+    protected function performDelete(ActiveRecord $model): void
+    {
+        $model->delete();
     }
 
     /** @return string|null reason why the record cannot be deleted */
@@ -109,7 +119,8 @@ abstract class CrudController extends AdminController
             $this->flash($reason, 'error');
             return $this->redirect(['update', 'id' => $id]);
         }
-        $model->delete();
+        $this->performDelete($model);
+        Yii::$app->cache->flush();
         $this->flash('Запись удалена.');
 
         return $this->redirect(['index']);
@@ -135,6 +146,9 @@ abstract class CrudController extends AdminController
 
             if (!$errors) {
                 $now = date('Y-m-d H:i:s');
+                if ($isNew) {
+                    $this->beforeInsert($model, $data);
+                }
                 if ($isNew && $model->hasAttribute('CreatedAt')) {
                     $model->CreatedAt = $now;
                 }
@@ -173,7 +187,8 @@ abstract class CrudController extends AdminController
             $raw = $data[$attribute] ?? '';
             $raw = is_string($raw) ? trim(str_replace("\r\n", "\n", $raw)) : '';
 
-            if ($type === 'password' || !empty($def['readonly'])) {
+            // Virtual fields are not columns of the table: the subclass reads them from $data itself.
+            if ($type === 'password' || !empty($def['readonly']) || !empty($def['virtual'])) {
                 continue;
             }
             if ($type === 'image') {

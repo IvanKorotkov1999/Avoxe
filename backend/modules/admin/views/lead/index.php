@@ -34,15 +34,15 @@ $this->title = 'Заявки';
         <tbody>
         <?php foreach ($leads as $lead): ?>
             <tr>
-                <td class="muted"><?= $lead->Id ?></td>
-                <td><a href="<?= Url::to(['view', 'id' => $lead->Id]) ?>"><?= Html::encode($lead->Name ?: 'Без имени') ?></a>
+                <td class="muted" data-label="№"><?= $lead->Id ?></td>
+                <td class="main-cell"><a href="<?= Url::to(['view', 'id' => $lead->Id]) ?>"><?= Html::encode($lead->Name ?: 'Без имени') ?></a>
                     <?php if ($lead->Direction): ?><div class="muted"><?= Html::encode($lead->Direction) ?></div><?php endif; ?></td>
-                <td class="nowrap"><?= Html::encode($lead->Phone) ?><?php if ($lead->Email): ?><div class="muted"><?= Html::encode($lead->Email) ?></div><?php endif; ?></td>
-                <td><?= Html::encode(LeadController::FORM_TYPES[$lead->FormType] ?? $lead->FormType) ?></td>
-                <td><?= Html::encode(LeadController::SOURCES[$lead->SourceType] ?? $lead->SourceType) ?>
+                <td class="nowrap" data-label="Контакты"><?= Html::encode($lead->Phone) ?><?php if ($lead->Email): ?><div class="muted"><?= Html::encode($lead->Email) ?></div><?php endif; ?></td>
+                <td data-label="Форма"><?= Html::encode(LeadController::FORM_TYPES[$lead->FormType] ?? $lead->FormType) ?></td>
+                <td data-label="Источник"><?= Html::encode(LeadController::SOURCES[$lead->SourceType] ?? $lead->SourceType) ?>
                     <?php if ($lead->SourceName): ?><div class="muted"><?= Html::encode($lead->SourceName) ?></div><?php endif; ?></td>
-                <td><span class="tag tag--<?= Html::encode($lead->Status) ?>"><?= Html::encode(LeadController::STATUSES[$lead->Status] ?? $lead->Status) ?></span></td>
-                <td class="muted nowrap"><?= date('d.m.Y H:i', strtotime($lead->CreatedAt)) ?></td>
+                <td data-label="Статус"><span class="tag tag--<?= Html::encode($lead->Status) ?>"><?= Html::encode(LeadController::STATUSES[$lead->Status] ?? $lead->Status) ?></span></td>
+                <td class="muted nowrap" data-label="Дата"><?= date('d.m.Y H:i', strtotime($lead->CreatedAt)) ?></td>
             </tr>
         <?php endforeach; ?>
         <?php if (!$leads): ?><tr><td colspan="7" class="muted">Заявок по этим условиям нет.</td></tr><?php endif; ?>

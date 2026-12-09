@@ -5,6 +5,8 @@
  * @var app\modules\page\models\Page $page
  * @var array $blocks code => [values, items, itemKeys, isEdited]
  * @var array $errors
+ * @var bool $canDelete
+ * @var app\modules\service\models\Service|null $service
  */
 
 use app\modules\admin\components\Form;
@@ -37,7 +39,7 @@ $itemHtml = static function (string $code, int|string $index, array $keys, array
     <a class="btn btn--ghost" href="/<?= Html::encode($page->Slug) ?>" target="_blank" rel="noopener">Открыть на сайте ↗</a>
 </div>
 
-<?= Html::beginForm('', 'post', ['enctype' => 'multipart/form-data']) ?>
+<?= Html::beginForm('', 'post', ['enctype' => 'multipart/form-data', 'id' => 'page-form']) ?>
     <div class="card">
         <h2>Страница и SEO</h2>
         <div class="form">
@@ -46,6 +48,10 @@ $itemHtml = static function (string $code, int|string $index, array $keys, array
             <?= Form::field('SeoTitle', ['label' => 'SEO: заголовок (title)', 'max' => 255, 'wide' => true, 'hint' => 'Рекомендуется до 60–70 символов.'], $page->SeoTitle, $errors['SeoTitle'] ?? null) ?>
             <?= Form::field('SeoDescription', ['label' => 'SEO: описание (description)', 'type' => 'textarea', 'rows' => 3, 'max' => 500, 'wide' => true, 'hint' => 'Рекомендуется до 160 символов.'], $page->SeoDescription, $errors['SeoDescription'] ?? null) ?>
             <?= Form::field('OgImageId', ['label' => 'Картинка для соцсетей и мессенджеров', 'type' => 'image', 'hint' => 'Показывается, когда ссылкой на страницу делятся. Лучше 1200×630.'], $page->OgImageId, $errors['OgImageId'] ?? null) ?>
+            <?php if ($canDelete): ?>
+                <?= Form::field('Slug', ['label' => 'Адрес страницы', 'max' => 190,
+                    'hint' => 'Ссылки в меню обновятся сами. Старый адрес перестанет открываться.'], $page->Slug, $errors['Slug'] ?? null) ?>
+            <?php endif; ?>
             <?php if ($page->Slug !== ''): ?>
                 <?= Form::field('IsPublished', ['label' => 'Страница опубликована', 'type' => 'bool'], $page->IsPublished) ?>
             <?php endif; ?>
@@ -63,7 +69,7 @@ $itemHtml = static function (string $code, int|string $index, array $keys, array
 
     <?php foreach ($blocks as $code => $block): ?>
         <?php $summary = trim(preg_replace('/\s+/u', ' ', (string) ($block['values']['Title'] ?? $block['values']['Label'] ?? ''))); ?>
-        <details class="block">
+        <details class="block"<?= count($blocks) === 1 ? ' open' : '' ?>>
             <summary><?= Html::encode(PageController::BLOCK_NAMES[$code] ?? $code) ?> <small><?= Html::encode($summary) ?></small>
                 <?php if ($block['isEdited']): ?><span class="tag">изменён</span><?php endif; ?></summary>
             <div class="block__body">
@@ -73,7 +79,10 @@ $itemHtml = static function (string $code, int|string $index, array $keys, array
                         <?php if (in_array($field, ['Label', 'LinkText', 'LinkUrl'], true)): ?>
                             <?= Html::textInput("Blocks[$code][$field]", $value, ['class' => 'input']) ?>
                         <?php else: ?>
-                            <?= Html::textarea("Blocks[$code][$field]", $value, ['class' => 'input', 'rows' => $field === 'Text' ? 4 : 2]) ?>
+                            <?= Html::textarea("Blocks[$code][$field]", $value, ['class' => 'input', 'rows' => $field === 'Text' ? ($code === 'Content' ? 18 : 4) : 2]) ?>
+                            <?php if ($code === 'Content' && $field === 'Text'): ?>
+                                <p class="hint">Пустая строка — новый абзац. Строка, начинающаяся с «## », — подзаголовок; строки с «- » — список.</p>
+                            <?php endif; ?>
                         <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
@@ -98,11 +107,19 @@ $itemHtml = static function (string $code, int|string $index, array $keys, array
         </details>
     <?php endforeach; ?>
 
-    <div class="actions">
-        <div>
-            <button class="btn" type="submit">Сохранить страницу</button>
-            <a class="btn btn--ghost" href="<?= Url::to(['index']) ?>">К списку</a>
-        </div>
-        <span class="muted">Перенос строки в заголовке переносит его и на сайте.</span>
-    </div>
+    <p class="hint">Перенос строки в заголовке переносит его и на сайте.</p>
 <?= Html::endForm() ?>
+
+<div class="actions">
+    <div>
+        <button class="btn" type="submit" form="page-form">Сохранить страницу</button>
+        <a class="btn btn--ghost" href="<?= Url::to(['index']) ?>">К списку</a>
+    </div>
+    <?php if ($service): ?>
+        <a class="btn btn--ghost" href="<?= Url::to(['/admin/service/update', 'id' => $service->Id]) ?>">Карточка услуги</a>
+    <?php elseif ($canDelete): ?>
+        <?= Html::beginForm(['delete', 'id' => $page->Id], 'post', ['data-confirm' => 'Удалить страницу «' . $page->Name . '» вместе с её текстами и ссылками в меню? Восстановить её будет нельзя.']) ?>
+            <button class="btn btn--danger" type="submit">Удалить страницу</button>
+        <?= Html::endForm() ?>
+    <?php endif; ?>
+</div>

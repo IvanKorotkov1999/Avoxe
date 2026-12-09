@@ -34,7 +34,7 @@ $posted = Yii::$app->request->isPost ? (array) Yii::$app->request->post('F', [])
             <?php foreach ($fields as $attribute => $def): ?>
                 <?php
                 $type = $def['type'] ?? 'text';
-                $value = $model->hasAttribute($attribute) ? $model->$attribute : null;
+                $value = $model->hasAttribute($attribute) ? $model->$attribute : ($def['value'] ?? null);
                 // After a failed save show what the editor typed, not what is stored.
                 if ($errors && isset($posted[$attribute]) && is_string($posted[$attribute]) && !in_array($type, ['image', 'password'], true)) {
                     $value = $posted[$attribute];

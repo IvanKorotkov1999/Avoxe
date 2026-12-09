@@ -4,6 +4,7 @@ namespace app\modules\admin\controllers;
 
 use app\components\Content;
 use app\modules\admin\components\AdminController;
+use app\modules\admin\components\PageManager;
 use app\modules\admin\components\Uploader;
 use app\modules\page\models\Page;
 use app\modules\page\models\PageBlock;
@@ -30,7 +31,7 @@ class PageController extends AdminController
         'Production' => 'Производство', 'Process' => 'Как мы работаем', 'Reviews' => 'Отзывы', 'Faq' => 'Вопросы и ответы',
         'Lead' => 'Форма заявки', 'Stages' => 'Этапы', 'Steps' => 'Шаги', 'Related' => 'Связанные услуги',
         'Brands' => 'Бренды', 'Components' => 'Компоненты', 'Docs' => 'Документация', 'Banner' => 'Баннер',
-        'Cycle' => 'Цикл работ', 'Partners' => 'Партнёры и бренды', 'List' => 'Список', 'Scenarios' => 'Сценарии', 'Advantages' => 'Преимущества', 'Cta' => 'Призыв к действию',
+        'Content' => 'Текст страницы', 'Cycle' => 'Цикл работ', 'Partners' => 'Партнёры и бренды', 'List' => 'Список', 'Scenarios' => 'Сценарии', 'Advantages' => 'Преимущества', 'Cta' => 'Призыв к действию',
     ];
     /** Blocks shared by many pages are declared first by the views but sit at the bottom of the page. */
     private const LAST_BLOCKS = ['Lead', 'Faq'];
@@ -38,6 +39,62 @@ class PageController extends AdminController
     public function actionIndex(): string
     {
         return $this->render('index', ['pages' => Page::find()->orderBy('Id')->all()]);
+    }
+
+    /** A new text page: heading plus free text, edited afterwards like any other page. */
+    public function actionCreate(): string|Response
+    {
+        $values = ['Name' => '', 'Slug' => '', 'InMenu' => '0'];
+        $errors = [];
+
+        if (Yii::$app->request->isPost) {
+            $data = (array) Yii::$app->request->post('F', []);
+            $values['Name'] = mb_substr(trim((string) ($data['Name'] ?? '')), 0, 190);
+            $values['Slug'] = strtolower(trim((string) ($data['Slug'] ?? ''), " /\t"));
+            $values['InMenu'] = !empty($data['InMenu']) ? '1' : '0';
+
+            if ($values['Name'] === '') {
+                $errors['Name'] = 'Заполните поле.';
+            }
+            if ($values['Slug'] === '') {
+                $values['Slug'] = PageManager::slugFromName($values['Name']);
+            }
+            if (!isset($errors['Name']) && ($error = PageManager::slugError($values['Slug'])) !== null) {
+                $errors['Slug'] = $error;
+            }
+            if (!$errors) {
+                $page = PageManager::create($values['Name'], $values['Slug'], 'text');
+                if ($values['InMenu'] === '1') {
+                    PageManager::addToMenu($page, $values['Name'], null);
+                }
+                Yii::$app->cache->flush();
+                $this->flash('Страница создана. Заполните её текст и SEO-поля.');
+
+                return $this->redirect(['update', 'id' => $page->Id]);
+            }
+            $this->flash('Проверьте отмеченные поля.', 'error');
+        }
+
+        return $this->render('create', ['values' => $values, 'errors' => $errors]);
+    }
+
+    public function actionDelete(int $id): Response
+    {
+        $this->requirePost();
+        $page = Page::findOne($id);
+        if ($page === null) {
+            throw new NotFoundHttpException('Страница не найдена.');
+        }
+        if (PageManager::isProtected($page)) {
+            $this->flash('Эту страницу удалить нельзя: без неё сайт не работает. Её можно только редактировать.', 'error');
+
+            return $this->redirect(['update', 'id' => $id]);
+        }
+        PageManager::delete($page);
+        Yii::$app->cache->flush();
+        $this->flash('Страница «' . $page->Name . '» удалена вместе со ссылками на неё в меню.');
+
+        return $this->redirect(['index']);
     }
 
     public function actionUpdate(int $id): string|Response
@@ -72,7 +129,7 @@ class PageController extends AdminController
             foreach (self::BLOCK_FIELDS as $field => $_) {
                 $default = (string) ($defaults[$field] ?? '');
                 $saved = $row ? (string) $row->$field : '';
-                if ($default !== '' || $saved !== '') {
+                if (array_key_exists($field, $defaults) || $saved !== '') {
                     $values[$field] = $saved !== '' ? $saved : $default;
                 }
             }
@@ -85,7 +142,13 @@ class PageController extends AdminController
             ];
         }
 
-        return $this->render('update', ['page' => $page, 'blocks' => $blocks, 'errors' => $errors]);
+        return $this->render('update', [
+            'page' => $page,
+            'blocks' => $blocks,
+            'errors' => $errors,
+            'canDelete' => !PageManager::isProtected($page),
+            'service' => PageManager::serviceOf($page),
+        ]);
     }
 
     /** @return array<string, string> errors */
@@ -105,6 +168,17 @@ class PageController extends AdminController
         }
         if ($page->Name === '') {
             $errors['Name'] = 'Заполните поле.';
+        }
+        // The address of built-in sections is fixed in the site code; other pages may be moved.
+        if (!PageManager::isProtected($page) && $page->Slug !== '' && isset($data['Slug'])) {
+            $slug = strtolower(trim((string) $data['Slug'], " /\t"));
+            if (PageManager::serviceOf($page) !== null && !str_starts_with($slug, 'services/')) {
+                $errors['Slug'] = 'Адрес страницы услуги должен начинаться с services/.';
+            } elseif (($error = PageManager::slugError($slug, $page->Id)) !== null) {
+                $errors['Slug'] = $error;
+            } elseif (!$errors) {
+                PageManager::changeSlug($page, $slug);
+            }
         }
         // The home page must always stay available.
         $page->IsPublished = $page->Slug === '' ? 1 : (int) !empty($data['IsPublished']);

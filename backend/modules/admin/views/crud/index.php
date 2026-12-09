@@ -44,18 +44,19 @@ $linked = false;
                     <?php
                     $type = $fields[$attribute]['type'] ?? 'text';
                     $value = $row->$attribute;
+                    $label = ' data-label="' . Html::encode($columns[$attribute]) . '"';
                     ?>
                     <?php if ($type === 'image'): ?>
                         <td class="thumb"><?php if (isset($media[$value])): ?><img src="<?= Html::encode($media[$value]->getUrl()) ?>" alt="" loading="lazy"><?php endif; ?></td>
                     <?php elseif ($type === 'bool'): ?>
-                        <td><?= $value ? '<span class="yes">Да</span>' : '<span class="no">Нет</span>' ?></td>
+                        <td<?= $label ?>><?= $value ? '<span class="yes">Да</span>' : '<span class="no">Нет</span>' ?></td>
                     <?php elseif ($type === 'select'): ?>
-                        <td><?= Html::encode($fields[$attribute]['options'][$value] ?? $value) ?></td>
+                        <td<?= $label ?>><?= Html::encode($fields[$attribute]['options'][$value] ?? $value) ?></td>
                     <?php elseif (!$linked && $type !== 'number'): ?>
                         <?php $linked = true; ?>
-                        <td><a href="<?= Url::to(['update', 'id' => $row->Id]) ?>"><?= Html::encode(mb_strimwidth((string) $value, 0, 110, '…') ?: $name($row)) ?></a></td>
+                        <td class="main-cell"><a href="<?= Url::to(['update', 'id' => $row->Id]) ?>"><?= Html::encode(mb_strimwidth((string) $value, 0, 110, '…') ?: $name($row)) ?></a></td>
                     <?php else: ?>
-                        <td class="<?= $type === 'number' ? 'muted' : '' ?>"><?= Html::encode(mb_strimwidth((string) $value, 0, 80, '…')) ?></td>
+                        <td<?= $label ?> class="<?= $type === 'number' ? 'muted' : '' ?>"><?= Html::encode(mb_strimwidth((string) $value, 0, 80, '…')) ?></td>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </tr>

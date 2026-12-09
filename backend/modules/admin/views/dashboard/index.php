@@ -29,11 +29,11 @@ $this->title = 'Обзор';
         <tbody>
         <?php foreach ($recent as $lead): ?>
             <tr>
-                <td><a href="<?= Url::to(['/admin/lead/view', 'id' => $lead->Id]) ?>"><?= Html::encode($lead->Name ?: 'Без имени') ?></a></td>
-                <td class="nowrap"><?= Html::encode($lead->Phone) ?></td>
-                <td><?= Html::encode(LeadController::FORM_TYPES[$lead->FormType] ?? $lead->FormType) ?></td>
-                <td><span class="tag tag--<?= Html::encode($lead->Status) ?>"><?= Html::encode(LeadController::STATUSES[$lead->Status] ?? $lead->Status) ?></span></td>
-                <td class="muted nowrap"><?= date('d.m.Y H:i', strtotime($lead->CreatedAt)) ?></td>
+                <td class="main-cell"><a href="<?= Url::to(['/admin/lead/view', 'id' => $lead->Id]) ?>"><?= Html::encode($lead->Name ?: 'Без имени') ?></a></td>
+                <td class="nowrap" data-label="Телефон"><?= Html::encode($lead->Phone) ?></td>
+                <td data-label="Форма"><?= Html::encode(LeadController::FORM_TYPES[$lead->FormType] ?? $lead->FormType) ?></td>
+                <td data-label="Статус"><span class="tag tag--<?= Html::encode($lead->Status) ?>"><?= Html::encode(LeadController::STATUSES[$lead->Status] ?? $lead->Status) ?></span></td>
+                <td class="muted nowrap" data-label="Дата"><?= date('d.m.Y H:i', strtotime($lead->CreatedAt)) ?></td>
             </tr>
         <?php endforeach; ?>
         <?php if (!$recent): ?><tr><td colspan="5" class="muted">Заявок пока нет.</td></tr><?php endif; ?>

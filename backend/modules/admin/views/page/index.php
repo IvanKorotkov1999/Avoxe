@@ -10,7 +10,10 @@ use yii\helpers\Url;
 
 $this->title = 'Страницы';
 ?>
-<div class="head"><div><h1>Страницы</h1><p>Тексты блоков и SEO-поля каждой страницы сайта.</p></div></div>
+<div class="head">
+    <div><h1>Страницы</h1><p>Тексты блоков и SEO-поля каждой страницы сайта.</p></div>
+    <a class="btn" href="<?= Url::to(['create']) ?>">+ Добавить страницу</a>
+</div>
 
 <div class="card card--flush">
     <table>
@@ -18,10 +21,10 @@ $this->title = 'Страницы';
         <tbody>
         <?php foreach ($pages as $page): ?>
             <tr>
-                <td><a href="<?= Url::to(['update', 'id' => $page->Id]) ?>"><?= Html::encode($page->Name) ?></a></td>
-                <td class="muted">/<?= Html::encode($page->Slug) ?></td>
-                <td class="muted"><?= Html::encode(mb_strimwidth((string) $page->SeoTitle, 0, 70, '…')) ?></td>
-                <td><?= $page->IsPublished ? '<span class="yes">Да</span>' : '<span class="no">Нет</span>' ?></td>
+                <td class="main-cell"><a href="<?= Url::to(['update', 'id' => $page->Id]) ?>"><?= Html::encode($page->Name) ?></a></td>
+                <td class="muted" data-label="Адрес">/<?= Html::encode($page->Slug) ?></td>
+                <td class="muted" data-label="SEO-заголовок"><?= Html::encode(mb_strimwidth((string) $page->SeoTitle, 0, 70, '…')) ?></td>
+                <td data-label="Опубликована"><?= $page->IsPublished ? '<span class="yes">Да</span>' : '<span class="no">Нет</span>' ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>

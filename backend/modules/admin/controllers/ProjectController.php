@@ -8,7 +8,7 @@ use app\modules\project\models\Project;
 use app\modules\project\models\ProjectMedia;
 use Yii;
 use yii\db\ActiveRecord;
-use yii\helpers\Inflector;
+use app\modules\admin\components\PageManager;
 use yii\web\UploadedFile;
 
 class ProjectController extends CrudController
@@ -60,7 +60,7 @@ class ProjectController extends CrudController
     {
         $slug = strtolower(trim((string) $model->Slug));
         if ($slug === '') {
-            $slug = Inflector::slug((string) $model->Name);
+            $slug = PageManager::slugFromName((string) $model->Name);
         }
         if (!preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $slug)) {
             return ['Slug' => 'Только латинские буквы, цифры и дефис.'];

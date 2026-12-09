@@ -18,6 +18,10 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    // Slow push-in on the photo, as on the launch page. --zoom is the crop a page may set for its photo.
+    transform: scale(var(--zoom, 1));
+    animation: hero-dolly 7s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    will-change: transform;
   }
   &::before {
     content: '';
@@ -68,7 +72,10 @@
       background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.45) 100%);
     }
     &__bg {
-      object-position: 62% center;
+      // On a narrow screen the photo is centred, whatever crop the page asks for on desktop.
+      object-position: center !important;
+      transform-origin: center !important;
+      animation: hero-dolly-mobile 6s cubic-bezier(0.22, 0.55, 0.3, 1) forwards;
     }
     &__eyebrow {
       font-size: 10px;
@@ -80,6 +87,28 @@
     &__cta {
       width: 100%;
     }
+  }
+}
+
+@keyframes hero-dolly {
+  from {
+    transform: scale(var(--zoom, 1));
+  }
+  to {
+    transform: scale(calc(var(--zoom, 1) * 1.22));
+  }
+}
+@keyframes hero-dolly-mobile {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.45);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg {
+    animation: none !important;
   }
 }
 

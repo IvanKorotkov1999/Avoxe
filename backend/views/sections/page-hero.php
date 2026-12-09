@@ -7,6 +7,7 @@
  * @var object $block      Title, Text, LinkText, LinkUrl
  * @var string $title      H1 text
  * @var string $image      file name in frontend/public/img
+ * @var string $imageUrl   optional address of an uploaded photo, used instead of $image
  * @var array $crumbs      [[label, url|null], ...] without the home page
  * @var string $position   optional CSS object-position of the photo
  * @var float $zoom        optional zoom of the photo (1 = fit)
@@ -32,13 +33,13 @@ $schema = [
 $last = count($trail) - 1;
 $style = array_filter([
     'object-position' => $position ?? null,
-    'transform' => isset($zoom) ? "scale({$zoom})" : null,
+    '--zoom' => $zoom ?? null,
     'transform-origin' => isset($zoom) ? ($position ?? null) : null,
 ]);
 $shadeStyle = isset($shade) ? "--shade-from: {$shade[0]}%; --shade-end: {$shade[1]}" : null;
 ?>
 <section class="hero hero--inner"<?= $shadeStyle ? ' style="' . $shadeStyle . '"' : '' ?>>
-    <img class="hero__bg" src="<?= Ui::staticUrl($image) ?>" alt="" fetchpriority="high"<?= $style ? ' style="' . Html::encode(Html::cssStyleFromArray($style)) . '"' : '' ?>>
+    <img class="hero__bg" src="<?= Html::encode($imageUrl ?? Ui::staticUrl($image)) ?>" alt="" fetchpriority="high"<?= $style ? ' style="' . Html::encode(Html::cssStyleFromArray($style)) . '"' : '' ?>>
     <div class="hero__content">
         <nav class="crumbs" aria-label="Хлебные крошки">
             <ol>
