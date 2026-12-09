@@ -4,8 +4,30 @@
 // Hero of inner pages: breadcrumbs above the title, longer shade over the photo
 // ---------------------------------------------------------------------------
 .hero--inner {
+  // Breadcrumbs sit above the title, so the block is centred a bit higher than on the home page.
+  .hero__content {
+    padding-top: 0;
+    padding-bottom: fluid(18, 0);
+  }
+  .hero__text {
+    max-width: 720px;
+  }
+  @include mobile {
+    // Long one-word titles ("Звукоизоляционные") must fit a 320–375px screen.
+    .hero__title {
+      font-size: clamp(26px, 8.6vw, 44px);
+      overflow-wrap: break-word;
+    }
+    .hero__text br {
+      display: none;
+    }
+  }
   &::before {
-    background: linear-gradient(to right, rgba(0, 0, 0, 0.65) 53.5%, rgba(0, 0, 0, 0.06) 97%);
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.65) var(--shade-from, 53.5%),
+      rgba(0, 0, 0, var(--shade-end, 0.06)) 100%
+    );
   }
   @include tablet {
     &::before {

@@ -18,6 +18,10 @@ class Service extends ActiveRecord
     {
         return $this->hasOne(Page::class, ['Id' => 'PageId']);
     }
+    public function getCover(): \yii\db\ActiveQuery
+    {
+        return $this->hasOne(Media::class, ['Id' => 'CoverId']);
+    }
     public function getImage(): \yii\db\ActiveQuery
     {
         return $this->hasOne(Media::class, ['Id' => 'ImageId']);

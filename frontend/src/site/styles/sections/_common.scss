@@ -254,3 +254,41 @@
     color: var(--color-text);
   }
 }
+
+// ---------------------------------------------------------------------------
+// Text page created in the CMS
+// ---------------------------------------------------------------------------
+.text-page {
+  min-height: 60vh;
+  padding-top: fluid(56, 32);
+
+  .heading {
+    margin-top: fluid(20, 14);
+  }
+}
+.prose {
+  max-width: 860px;
+  margin-top: fluid(40, 28);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #d5d4cf;
+
+  > * + * {
+    margin-top: 1em;
+  }
+  h2 {
+    margin-top: 1.8em;
+    font-size: fluid(28, 22);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--color-text);
+  }
+  ul {
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  li + li {
+    margin-top: 0.4em;
+  }
+}

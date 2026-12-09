@@ -2,6 +2,8 @@
 
 namespace app\modules\page\controllers;
 
+use app\modules\page\models\Page;
+use app\modules\project\models\Project;
 use Yii;
 use yii\web\Controller;
 use yii\web\Response;
@@ -71,5 +73,54 @@ class SystemController extends Controller
         }
 
         return ['status' => 'ok', 'php' => PHP_VERSION, 'db' => $db];
+    }
+
+    /** GET /robots.txt — closes everything except the production host from indexing. */
+    public function actionRobots(): string
+    {
+        $response = Yii::$app->response;
+        $response->format = Response::FORMAT_RAW;
+        $response->headers->set('Content-Type', 'text/plain; charset=UTF-8');
+
+        if (!self::isIndexable()) {
+            return "User-agent: *\nDisallow: /\n";
+        }
+        $host = Yii::$app->request->hostInfo;
+
+        return "User-agent: *\nDisallow: /api/\nDisallow: /admin\nDisallow: /*?utm_\n\nSitemap: {$host}/sitemap.xml\n";
+    }
+
+    /** GET /sitemap.xml — published pages and projects. */
+    public function actionSitemap(): string
+    {
+        $response = Yii::$app->response;
+        $response->format = Response::FORMAT_RAW;
+        $response->headers->set('Content-Type', 'application/xml; charset=UTF-8');
+
+        $host = Yii::$app->request->hostInfo;
+        $urls = [];
+        foreach (Page::find()->where(['IsPublished' => 1])->orderBy('Id')->all() as $page) {
+            $urls[] = [$host . '/' . $page->Slug, $page->UpdatedAt];
+        }
+        foreach (Project::find()->where(['IsPublished' => 1])->orderBy('SortOrder')->all() as $project) {
+            $urls[] = [$host . '/projects/' . $project->Slug, $project->UpdatedAt];
+        }
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
+            . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+        foreach ($urls as [$url, $updatedAt]) {
+            $xml .= '  <url><loc>' . htmlspecialchars($url, ENT_XML1) . '</loc>'
+                . ($updatedAt ? '<lastmod>' . date('Y-m-d', strtotime($updatedAt)) . '</lastmod>' : '')
+                . "</url>\n";
+        }
+
+        return $xml . "</urlset>\n";
+    }
+
+    public static function isIndexable(): bool
+    {
+        $host = preg_replace('/^www\./', '', (string) Yii::$app->request->hostName);
+
+        return $host === Yii::$app->params['productionHost'];
     }
 }

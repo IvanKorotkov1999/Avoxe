@@ -21,6 +21,14 @@ class Content
     /** @var array<int, array<string, PageBlock>> */
     private static array $loaded = [];
 
+    /**
+     * Blocks declared by the views during this request: page id => block code => design defaults.
+     * The CMS renders a page once to learn which blocks it has and what they say by default.
+     *
+     * @var array<int, array<string, array>>
+     */
+    public static array $declared = [];
+
     public static function block(?Page $page, string $code, array $defaults = []): object
     {
         $block = (object) array_merge(
@@ -28,6 +36,11 @@ class Content
             ['Items' => [], 'IsVisible' => true, 'Media' => null],
             $defaults
         );
+
+        if ($page) {
+            // A view may declare a block twice (shared defaults, then its own): the later texts win.
+            self::$declared[$page->Id][$code] = array_merge(self::$declared[$page->Id][$code] ?? [], $defaults);
+        }
 
         $stored = $page ? (self::blocksOf($page)[$code] ?? null) : null;
         if ($stored === null) {
