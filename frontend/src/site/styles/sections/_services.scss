@@ -325,3 +325,311 @@
     }
   }
 }
+
+// ---------------------------------------------------------------------------
+// Joinery: "what we make" — rows of two photos that reach the edge of the page,
+// with the caption on alternating sides
+// ---------------------------------------------------------------------------
+.makes {
+  padding-top: fluid(72, 56);
+  padding-bottom: fluid(86, 56);
+
+  &__rows {
+    display: grid;
+    row-gap: fluid(46, 24);
+    margin: fluid(46, 28) calc(-1 * var(--gutter)) 0;
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: 505fr 661fr 661fr;
+    column-gap: fluid(46, 24);
+    align-items: center;
+
+    &--flip {
+      grid-template-columns: 661fr 661fr 505fr;
+
+      .makes__info {
+        order: 3;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: fluid(46, 20);
+        padding: 0 var(--gutter) 0 fluid(22, 0);
+      }
+      .makes__copy {
+        max-width: 365px;
+      }
+    }
+  }
+  &__info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 fluid(22, 0) 0 var(--gutter);
+  }
+  &__copy {
+    max-width: 310px;
+  }
+  &__title {
+    font-size: fluid(22, 19);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--color-text);
+  }
+  &__text {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--color-text);
+  }
+  &__chevron {
+    flex: none;
+    width: 16px;
+    height: 28px;
+    color: #b4b4b4;
+  }
+  &__row--flip &__chevron {
+    transform: scaleX(-1);
+  }
+  &__photo {
+    width: 100%;
+    aspect-ratio: 661 / 409;
+    object-fit: cover;
+    border: 1px solid #2c2c2c;
+  }
+
+  @include tablet-down {
+    &__rows {
+      margin-inline: 0;
+      row-gap: 40px;
+    }
+    &__row,
+    &__row--flip {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 12px;
+    }
+    &__info,
+    &__row--flip &__info {
+      grid-column: 1 / -1;
+      order: 0;
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: 0;
+    }
+    &__copy {
+      max-width: 520px;
+    }
+    &__chevron {
+      display: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Recliners: cards of the models
+// ---------------------------------------------------------------------------
+.models {
+  padding-top: fluid(34, 48);
+  padding-bottom: fluid(56, 48);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px fluid(84, 28);
+    margin-top: fluid(73, 28);
+  }
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+
+    .num {
+      letter-spacing: 1.3px;
+    }
+    .feature__title {
+      margin-top: 17px;
+      font-size: 18px;
+      line-height: 22px;
+    }
+    .feature__text {
+      display: -webkit-box;
+      margin-top: 8px;
+      overflow: hidden;
+      line-height: 18px;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+    .icon-arrow {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #aaa;
+      transition: transform 0.3s var(--ease);
+    }
+    &:hover .icon-arrow {
+      transform: translate(3px, -3px);
+    }
+    &:hover .models__photo {
+      transform: scale(1.03);
+    }
+  }
+  &__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 383 / 255;
+    object-fit: contain;
+    object-position: center bottom;
+    transition: transform 0.5s var(--ease);
+  }
+  .section__more {
+    margin-top: fluid(48, 28);
+  }
+
+  @include tablet-down {
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @include mobile {
+    &__grid {
+      gap: 32px 16px;
+    }
+    &__card .feature__title {
+      margin-top: 12px;
+      font-size: 16px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Numbered list in two columns
+// ---------------------------------------------------------------------------
+.pairs {
+  padding-top: fluid(72, 48);
+  padding-bottom: fluid(78, 48);
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: fluid(35, 24);
+    margin-top: fluid(50, 28);
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: 47px 1fr;
+    align-items: start;
+    padding: 20px 0 21px;
+    border-bottom: 1px solid #333;
+
+    &:nth-child(-n + 2) {
+      border-top: 1px solid #333;
+    }
+    .num {
+      margin-top: 4px;
+    }
+    .feature__title {
+      font-size: 18px;
+      line-height: 22px;
+    }
+    .feature__text {
+      margin-top: 4px;
+      line-height: 19.8px;
+    }
+  }
+
+  @include tablet-down {
+    &__list {
+      grid-template-columns: 1fr;
+    }
+    &__item:nth-child(2) {
+      border-top: 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Variations of the shared sections on single service pages
+// ---------------------------------------------------------------------------
+// Five stages in one row.
+.cycle__grid--five {
+  .feature__title {
+    margin-top: 20px;
+  }
+  .feature__text {
+    margin-top: 9px;
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(5, 1fr);
+    column-gap: fluid(28, 20);
+
+    .cycle__stage {
+      padding-right: 0;
+    }
+  }
+}
+
+// Stages with more air around the heading.
+.cycle--roomy {
+  @include desktop {
+    padding-top: fluid(99, 64);
+    padding-bottom: fluid(60, 32);
+
+    .cycle__grid {
+      margin-top: fluid(65, 40);
+    }
+    .feature__title {
+      margin-top: 14px;
+    }
+    .feature__text {
+      max-width: 400px;
+      margin-top: 6px;
+    }
+  }
+}
+
+// List with the illustration placed lower under the heading.
+.feature-list--low {
+  @include desktop {
+    padding-bottom: 0;
+
+    .feature-list__body {
+      margin-top: fluid(96, 48);
+    }
+    .feature-list__image {
+      width: 90%;
+    }
+    .feature-list__item {
+      padding: 24px 0 26px;
+    }
+  }
+}
+
+// "Related" block whose illustration starts above the text.
+.production--raise {
+  @include desktop {
+    .production__image--contain {
+      width: 93%;
+      margin-top: fluid(-30, -16);
+    }
+  }
+}
+.production--deep {
+  @include desktop {
+    padding-top: fluid(134, 90);
+  }
+}
+.production--tight {
+  @include desktop {
+    padding-top: fluid(33, 33);
+  }
+}
+// ...and one whose illustration is centred against the list.
+.production--drop {
+  @include desktop {
+    .production__image--contain {
+      width: 93%;
+      margin-top: fluid(160, 90);
+    }
+  }
+}

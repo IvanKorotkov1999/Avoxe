@@ -7,13 +7,14 @@
  * @var object $block        Label, Title, Text, Items[Title, Text]
  * @var string $image        file in frontend/public/img
  * @var float $imageOpacity  optional
+ * @var string $mod       optional extra class of the section
  * @var bool $tall           the illustration is a tall object photo
  */
 
 use app\helpers\Ui;
 use yii\helpers\Html;
 ?>
-<section class="section feature-list<?= !empty($tall) ? ' feature-list--tall' : '' ?>">
+<section class="section feature-list<?= !empty($tall) ? ' feature-list--tall' : '' ?><?= !empty($mod) ? ' ' . $mod : '' ?>">
     <div class="cycle__head" data-reveal>
         <div class="heading">
             <p class="eyebrow"><?= Html::encode($block->Label) ?></p>

@@ -6,6 +6,7 @@
  * @var yii\web\View $this
  * @var object $block                                  Label, Title, optional Text, LinkText, LinkUrl
  * @var app\modules\project\models\Project[] $projects
+ * @var bool $dark                                     page background instead of the lighter one
  * @var bool $wide                                     2x2 grid of equal cards instead
  */
 
@@ -17,7 +18,7 @@ if (!$projects) {
 }
 $wide = !empty($wide);
 ?>
-<section class="section <?= $wide ? 'projects' : 'section--alt home-projects' ?>">
+<section class="section <?= $wide ? 'projects' : (empty($dark) ? 'section--alt ' : '') . 'home-projects' ?>">
     <div class="cycle__head" data-reveal>
         <div class="heading">
             <p class="eyebrow"><?= Html::encode($block->Label) ?></p>

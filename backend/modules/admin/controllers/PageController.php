@@ -32,6 +32,7 @@ class PageController extends AdminController
         'Lead' => 'Форма заявки', 'Stages' => 'Этапы', 'Steps' => 'Шаги', 'Related' => 'Связанные услуги',
         'Brands' => 'Бренды', 'Components' => 'Компоненты', 'Docs' => 'Документация', 'Banner' => 'Баннер',
         'Content' => 'Текст страницы', 'Cycle' => 'Цикл работ', 'Partners' => 'Партнёры и бренды', 'List' => 'Список', 'Scenarios' => 'Сценарии', 'Advantages' => 'Преимущества', 'Cta' => 'Призыв к действию',
+        'Makes' => 'Что создаём', 'Catalog' => 'Каталог', 'Choice' => 'Выбор модели',
     ];
     /** Blocks shared by many pages are declared first by the views but sit at the bottom of the page. */
     private const LAST_BLOCKS = ['Lead', 'Faq'];
