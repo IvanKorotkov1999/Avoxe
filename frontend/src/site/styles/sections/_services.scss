@@ -301,34 +301,62 @@
   padding-top: fluid(121, 56);
   padding-bottom: fluid(127, 56);
 
-  &__list {
+  // Endless row: the list is rendered twice and shifted by one list width.
+  &__marquee {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px 40px;
-    margin-top: fluid(92, 40);
+    margin: fluid(92, 40) calc(-1 * var(--gutter)) 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 
-    img {
-      width: auto;
-      max-width: 100%;
+    &:hover .brands__list {
+      animation-play-state: paused;
     }
   }
+  &__list {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: fluid(96, 48);
+    padding-right: fluid(96, 48);
+    animation: brands-scroll 45s linear infinite;
+
+    li {
+      flex: none;
+    }
+    img {
+      width: auto;
+      max-width: none;
+    }
+  }
+
   @include tablet-down {
+    &__list img {
+      zoom: 0.8;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &__marquee {
+      overflow-x: auto;
+    }
     &__list {
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      gap: 28px 48px;
-      img {
-        transform: scale(0.85);
-        transform-origin: left center;
+      animation: none;
+
+      &[aria-hidden='true'] {
+        display: none;
       }
     }
   }
 }
 
+@keyframes brands-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
 // ---------------------------------------------------------------------------
-// Joinery: "what we make" — rows of two photos that reach the edge of the page,
-// with the caption on alternating sides
+// Rows of photos that reach the edge of the page, with the caption on alternating
+// sides. Two photos are visible; the rest are scrolled to with the chevron.
 // ---------------------------------------------------------------------------
 .makes {
   padding-top: fluid(72, 56);
@@ -339,14 +367,23 @@
     row-gap: fluid(46, 24);
     margin: fluid(46, 28) calc(-1 * var(--gutter)) 0;
   }
+  // A block that is only rows, without a heading.
+  &--single {
+    padding-top: fluid(166, 56);
+    padding-bottom: fluid(166, 56);
+
+    .makes__rows {
+      margin-top: 0;
+    }
+  }
   &__row {
     display: grid;
-    grid-template-columns: 505fr 661fr 661fr;
+    grid-template-columns: 505fr 1368fr;
     column-gap: fluid(46, 24);
     align-items: center;
 
     &--flip {
-      grid-template-columns: 661fr 661fr 505fr;
+      grid-template-columns: 1368fr 505fr;
 
       .makes__info {
         order: 3;
@@ -357,6 +394,9 @@
       }
       .makes__copy {
         max-width: 365px;
+      }
+      .makes__chevron svg {
+        transform: scaleX(-1);
       }
     }
   }
@@ -382,20 +422,71 @@
     line-height: 21px;
     color: var(--color-text);
   }
+  &__gallery {
+    align-items: center;
+    margin-top: fluid(34, 20);
+    cursor: pointer;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
   &__chevron {
     flex: none;
-    width: 16px;
-    height: 28px;
-    color: #b4b4b4;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 -14px;
+    color: #c8c8c8;
+    cursor: pointer;
+    transition: color 0.3s var(--ease);
+
+    svg {
+      width: 18px;
+      height: 31px;
+      stroke-width: 1.2;
+    }
+    &:hover {
+      color: #fff;
+    }
+    &.is-static {
+      pointer-events: none;
+    }
   }
-  &__row--flip &__chevron {
-    transform: scaleX(-1);
+  &__photos {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - #{fluid(46, 24)}) / 2);
+    column-gap: fluid(46, 24);
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
   &__photo {
-    width: 100%;
+    display: block;
     aspect-ratio: 661 / 409;
-    object-fit: cover;
+    overflow: hidden;
     border: 1px solid #2c2c2c;
+    scroll-snap-align: start;
+    cursor: zoom-in;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    &:hover img {
+      transform: scale(1.03);
+    }
   }
 
   @include tablet-down {
@@ -405,22 +496,29 @@
     }
     &__row,
     &__row--flip {
-      grid-template-columns: 1fr 1fr;
-      gap: 16px 12px;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 16px;
     }
     &__info,
     &__row--flip &__info {
-      grid-column: 1 / -1;
       order: 0;
       flex-direction: row;
-      justify-content: flex-start;
+      justify-content: space-between;
       padding: 0;
     }
-    &__copy {
+    &__copy,
+    &__row--flip &__copy {
       max-width: 520px;
     }
-    &__chevron {
+    &__row--flip &__chevron svg {
+      transform: none;
+    }
+    &__chevron.is-static {
       display: none;
+    }
+    &__photos {
+      grid-auto-columns: calc((100% - 12px) / 2);
+      column-gap: 12px;
     }
   }
 }
@@ -624,12 +722,16 @@
     padding-top: fluid(33, 33);
   }
 }
-// ...and one whose illustration is centred against the list.
-.production--drop {
-  @include desktop {
-    .production__image--contain {
-      width: 93%;
-      margin-top: fluid(160, 90);
-    }
+// Rows that are not links.
+.production__row--plain {
+  grid-template-columns: 47px 1fr;
+
+  &:hover {
+    background: none;
   }
+}
+// Framed photo instead of the illustration.
+.production__image--photo {
+  aspect-ratio: 878 / 537;
+  border: 1px solid #2c2c2c;
 }

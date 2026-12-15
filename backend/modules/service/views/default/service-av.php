@@ -78,6 +78,11 @@ $logos = [
     ['logo-osd.png', 'OSD Audio', 77],
     ['logo-focal.png', 'Focal', 37],
     ['logo-kef.svg', 'KEF', 54],
+    ['logo-denon.png', 'Denon', 30],
+    ['logo-marantz.svg', 'Marantz', 18],
+    ['logo-mk-sound.png', 'M&K Sound', 92],
+    ['logo-trinnov.png', 'Trinnov', 52],
+    ['logo-dreamvision.svg', 'DreamVision', 92],
 ];
 ?>
 
@@ -94,11 +99,16 @@ $logos = [
 
 <section class="section brands">
     <h2 class="h2" data-reveal><?= Ui::lines($brands->Title) ?></h2>
-    <ul class="brands__list" data-reveal>
-        <?php foreach ($logos as [$file, $name, $height]): ?>
-            <li><img src="<?= Ui::staticUrl($file) ?>" alt="<?= Html::encode($name) ?>" height="<?= $height ?>" style="height: <?= $height ?>px" loading="lazy"></li>
+    <?php // The list is repeated once so that the row can scroll endlessly. ?>
+    <div class="brands__marquee" data-reveal>
+        <?php foreach ([false, true] as $copy): ?>
+            <ul class="brands__list"<?= $copy ? ' aria-hidden="true"' : '' ?>>
+                <?php foreach ($logos as [$file, $name, $height]): ?>
+                    <li><img src="<?= Ui::staticUrl($file) ?>" alt="<?= $copy ? '' : Html::encode($name) ?>" height="<?= $height ?>" style="height: <?= $height ?>px" loading="lazy"></li>
+                <?php endforeach; ?>
+            </ul>
         <?php endforeach; ?>
-    </ul>
+    </div>
 </section>
 
 <?= $this->render('@app/views/sections/projects-teaser', ['block' => $projectsBlock, 'projects' => array_slice($projects, 0, 3)]) ?>
@@ -107,5 +117,6 @@ $logos = [
     'image' => 'av-related.webp',
     'imageAlt' => 'Комплект AV-оборудования домашнего кинотеатра',
     'titleClass' => 'h2--62',
+    'links' => false,
 ]) ?>
 <?= $this->render('@app/views/sections/lead', ['block' => $leadBlock, 'form' => $form]) ?>

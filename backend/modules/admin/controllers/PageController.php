@@ -23,7 +23,7 @@ class PageController extends AdminController
         'Label' => 'Надзаголовок', 'Title' => 'Заголовок', 'Subtitle' => 'Подзаголовок', 'Text' => 'Текст',
         'LinkText' => 'Текст ссылки / кнопки', 'LinkUrl' => 'Адрес ссылки',
     ];
-    public const ITEM_KEYS = ['Title' => 'Заголовок', 'Text' => 'Текст', 'Url' => 'Ссылка', 'Label' => 'Метка', 'Value' => 'Значение'];
+    public const ITEM_KEYS = ['Title' => 'Заголовок', 'Text' => 'Текст', 'Url' => 'Ссылка', 'Label' => 'Метка', 'Value' => 'Значение', 'Photos' => 'Фотографии'];
 
     /** Readable names of the blocks; a block without a name here is shown by its code. */
     public const BLOCK_NAMES = [
@@ -32,7 +32,7 @@ class PageController extends AdminController
         'Lead' => 'Форма заявки', 'Stages' => 'Этапы', 'Steps' => 'Шаги', 'Related' => 'Связанные услуги',
         'Brands' => 'Бренды', 'Components' => 'Компоненты', 'Docs' => 'Документация', 'Banner' => 'Баннер',
         'Content' => 'Текст страницы', 'Cycle' => 'Цикл работ', 'Partners' => 'Партнёры и бренды', 'List' => 'Список', 'Scenarios' => 'Сценарии', 'Advantages' => 'Преимущества', 'Cta' => 'Призыв к действию',
-        'Makes' => 'Что создаём', 'Catalog' => 'Каталог', 'Choice' => 'Выбор модели',
+        'Makes' => 'Что создаём', 'Catalog' => 'Каталог', 'Choice' => 'Выбор модели', 'Gallery' => 'Галерея',
     ];
     /** Blocks shared by many pages are declared first by the views but sit at the bottom of the page. */
     private const LAST_BLOCKS = ['Lead', 'Faq'];
@@ -217,14 +217,22 @@ class PageController extends AdminController
                 $block->$field = mb_substr(trim(str_replace("\r\n", "\n", (string) ($input[$field] ?? ''))), 0, $max);
             }
             $items = [];
-            foreach ((array) ($input['Items'] ?? []) as $item) {
+            foreach ((array) ($input['Items'] ?? []) as $index => $item) {
                 if (!is_array($item)) {
                     continue;
                 }
                 $clean = [];
                 foreach ($item as $key => $value) {
                     if (preg_match('/^\w{1,32}$/', (string) $key) && is_string($value)) {
-                        $clean[$key] = mb_substr(trim(str_replace("\r\n", "\n", $value)), 0, 2000);
+                        $clean[$key] = mb_substr(trim(str_replace("\r\n", "\n", $value)), 0, $key === 'Photos' ? 8000 : 2000);
+                    }
+                }
+                // New photos of the item are appended to the ones kept in the form.
+                foreach (UploadedFile::getInstancesByName("Blocks[$code][Items][$index][Upload]") as $file) {
+                    try {
+                        $clean['Photos'] = trim(($clean['Photos'] ?? '') . "\n" . Uploader::image($file, (string) ($clean['Title'] ?? ''))->getUrl());
+                    } catch (\DomainException $e) {
+                        $errors['Blocks'] = $file->name . ': ' . $e->getMessage();
                     }
                 }
                 if (implode('', $clean) !== '') {
@@ -236,7 +244,7 @@ class PageController extends AdminController
             $block->save(false);
         }
 
-        return [];
+        return $errors;
     }
 
     /**

@@ -70,7 +70,7 @@ $related = Content::block($page, 'Related', [
 <?= $this->render('@app/views/sections/projects-teaser', ['block' => $projectsBlock, 'projects' => array_slice($projects, 0, 3), 'dark' => true]) ?>
 <?= $this->render('@app/views/sections/production', [
     'block' => $related,
-    'image' => 'smart-related.webp',
+    'image' => 'smart-control.webp',
     'imageAlt' => 'Панель управления умным домом',
     'imageOpacity' => 0.6,
     'mod' => 'production--raise production--tight',

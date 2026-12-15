@@ -11,8 +11,6 @@
  */
 
 use app\components\Content;
-use app\helpers\Ui;
-use yii\helpers\Html;
 
 $crumb = 'Столярные изделия и корпусная мебель';
 [$leadBlock, $faqBlock, $crumbs, $form] = require __DIR__ . '/_shared.php';
@@ -25,29 +23,29 @@ $leadBlock->Text = $lead->Text;
 
 $hero = Content::block($page, 'Hero', [
     'Title' => "Столярные изделия\nи корпусная мебель",
-    'Text' => "Изделия проектируются по индивидуальным размерам,\nучитывая материалы и архитектуру объекта.",
-    'LinkText' => 'Заказать проект',
+    'Text' => "Проектируются и изготавливаются по индивидуальным размерам на\nзаказ, учитывая материалы и архитектуру объекта.",
+    'LinkText' => 'Заказать',
     'LinkUrl' => '#lead',
 ]);
 $makes = Content::block($page, 'Makes', [
     'Label' => 'Собственное производство',
-    'Title' => 'Что создаём',
+    'Title' => 'Что создаём?',
     'Items' => [
-        ['Title' => 'Корпусная мебель', 'Text' => 'Создаём корпусную мебель с учётом архитектуры пространства и уникальных задач: от тумб и шкафов до встроенных систем хранения.'],
-        ['Title' => 'Акустические двери', 'Text' => 'Создаём акустические двери по индивидуальным размерам, обеспечивая высокий уровень звукоизоляции и эстетическую целостность интерьера.'],
-        ['Title' => 'Порталы и ниши', 'Text' => 'Создаём порталы и ниши, интегрируя их в архитектуру помещения, адаптируя размеры, материалы и отделку под проект.'],
-        ['Title' => 'Декоративные панели', 'Text' => 'Создаём панели, подбирая материалы, фактуры и отделку под индивидуальный проект.'],
+        ['Title' => 'Корпусная мебель', 'Text' => 'Изготавливаем изделия от тумб и шкафов до встроенных систем хранения любой сложности.', 'Photos' => "joinery-1.webp\njoinery-2.webp"],
+        ['Title' => 'Акустические двери', 'Text' => 'Производим многослойные акустические двери с индексом звукоизоляции Rw 40-45 дБ.', 'Photos' => "joinery-3.webp\njoinery-4.webp"],
+        ['Title' => 'Порталы и ниши', 'Text' => 'Интегрируем их в архитектуру помещения, адаптируя размеры и материалы под интерьер.', 'Photos' => "joinery-5.webp\njoinery-6.webp"],
+        ['Title' => "Декоративные и\nакустические панели", 'Text' => 'Создаем декоративные элементы, подбирая материалы, фактуры и отделку, учитывая акустические свойства.', 'Photos' => "joinery-7.webp\njoinery-8.webp"],
     ],
 ]);
 $stages = Content::block($page, 'Stages', [
     'Label' => 'Этапы производства',
     'Title' => "От документации\nдо готового изделия",
     'Items' => [
-        ['Title' => 'Проработка конструкции', 'Text' => 'Уточняются размеры, соединения и требования к монтажу.'],
+        ['Title' => 'Проработка конструкции', 'Text' => 'Учитываются размеры, соединения и требования к монтажу.'],
         ['Title' => 'Подбор материалов', 'Text' => 'Предоставляем большой выбор материалов под любые задачи.'],
         ['Title' => 'Изготовление', 'Text' => 'Детали производятся по согласованной документации.'],
-        ['Title' => 'Контроль и подготовка', 'Text' => 'Изделие проверяется по всем техническим требованиям.'],
-        ['Title' => 'Доставка', 'Text' => 'Доставим ваше изделие и интегрируем в пространство.'],
+        ['Title' => 'Контроль качества', 'Text' => 'Изделие проверяется по всем техническим требованиям.'],
+        ['Title' => 'Доставка и монтаж', 'Text' => 'Доставим ваше изделие и интегрируем в пространство.'],
     ],
 ]);
 $related = Content::block($page, 'Related', [
@@ -55,18 +53,11 @@ $related = Content::block($page, 'Related', [
     'Title' => "Изделия проектируются\nпод конкретный объект",
     'Text' => 'Размеры, материалы и размещение согласуются с экранной зоной, оборудованием, проходами и общей композицией интерьера.',
     'Items' => [
-        ['Title' => 'Кресла-реклайнеры', 'Text' => 'Посмотреть доступные модели', 'Url' => '/services/recliners'],
-        ['Title' => 'Производство', 'Text' => 'Материалы и изготовление', 'Url' => '/production'],
-        ['Title' => 'Индивидуальный заказ', 'Text' => 'Изделия по референсу или заданию', 'Url' => '/custom-furniture'],
+        ['Title' => 'Проработка идеи', 'Text' => 'Продумываем дизайн, отталкиваясь от концепции.'],
+        ['Title' => 'Готовим образцы', 'Text' => 'Предлагаем выкрасы'],
+        ['Title' => 'Индивидуальный заказ', 'Text' => 'Изделия по референсу или заданию'],
     ],
 ]);
-// Two photos per row of "Что создаём", in the order of the rows.
-$photos = [
-    ['joinery-1.webp', 'joinery-2.webp'],
-    ['joinery-3.webp', 'joinery-4.webp'],
-    ['joinery-5.webp', 'joinery-6.webp'],
-    ['joinery-7.webp', 'joinery-8.webp'],
-];
 ?>
 
 <?= $this->render('@app/views/sections/page-hero', [
@@ -76,36 +67,16 @@ $photos = [
     'crumbs' => $crumbs,
 ]) ?>
 
-<section class="section makes">
-    <div class="heading" data-reveal>
-        <p class="eyebrow"><?= Html::encode($makes->Label) ?></p>
-        <h2 class="h2"><?= Ui::lines($makes->Title) ?></h2>
-    </div>
-    <div class="makes__rows">
-        <?php foreach ($makes->Items as $index => $item): ?>
-            <article class="makes__row<?= $index % 2 ? ' makes__row--flip' : '' ?>" data-reveal>
-                <div class="makes__info">
-                    <div class="makes__copy">
-                        <h3 class="makes__title"><?= Html::encode($item['Title']) ?></h3>
-                        <p class="makes__text"><?= Html::encode($item['Text']) ?></p>
-                    </div>
-                    <svg class="makes__chevron" viewBox="0 0 14 24" fill="none" aria-hidden="true"><path d="M1 1l12 11L1 23" stroke="currentColor"/></svg>
-                </div>
-                <?php foreach ($photos[$index % count($photos)] as $photo): ?>
-                    <img class="makes__photo" src="<?= Ui::staticUrl($photo) ?>" alt="<?= Html::encode($item['Title']) ?>" loading="lazy">
-                <?php endforeach; ?>
-            </article>
-        <?php endforeach; ?>
-    </div>
-</section>
+<?= $this->render('@app/views/sections/photo-rows', ['block' => $makes]) ?>
 
 <?= $this->render('@app/views/sections/stages', ['block' => $stages, 'alt' => true]) ?>
 <?= $this->render('@app/views/sections/production', [
     'block' => $related,
-    'image' => 'joinery-related.webp',
-    'imageAlt' => 'Консоль из массива для домашнего кинотеатра',
+    'image' => 'joinery-2.webp',
+    'imageAlt' => 'Корпусная мебель AVOXE CINEMA',
     'titleClass' => 'h2--62',
-    'mod' => 'production--drop',
+    'cover' => true,
+    'links' => false,
 ]) ?>
 <?= $this->render('@app/views/sections/lead', ['block' => $leadBlock, 'form' => $form]) ?>
 <?= $this->render('@app/views/sections/faq', ['block' => $faqBlock, 'items' => $faq]) ?>

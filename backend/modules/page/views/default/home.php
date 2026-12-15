@@ -44,7 +44,17 @@ $servicesBlock = Content::block($page, 'Services', [
     'Text' => 'Можно заказать отдельное направление или комплексную реализацию. Состав работ определяется задачей, помещением и стадией проекта.',
     'LinkText' => 'Все услуги',
     'LinkUrl' => '/services',
+    // The rows repeat the first services; here they can be renamed for the home page.
+    'Items' => array_map(static fn ($service) => [
+        'Title' => $service->page->Code === 'ServiceSoundproofing' ? 'Декорирование и звукоизоляция' : $service->Name,
+        'Text' => $service->ShortDescription,
+        'Url' => '/' . $service->page->Slug,
+    ], $services),
 ]);
+$serviceThumbs = [];
+foreach ($services as $service) {
+    $serviceThumbs['/' . $service->page->Slug] = $service->image;
+}
 $cycle = Content::block($page, 'Cycle', [
     'Label' => 'Полный цикл',
     'Title' => "Домашний кинотеатр\nпод ключ",
@@ -72,7 +82,7 @@ $production = Content::block($page, 'Production', [
         ['Title' => 'Кресла-реклайнеры', 'Text' => 'Посадка и габариты проверяются с учётом планировки и обзора экрана.', 'Url' => '/catalog'],
         ['Title' => 'Порталы и ниши', 'Text' => 'Экранная зона и оборудование в согласованном интерьерном решении.', 'Url' => '/services/joinery'],
         ['Title' => 'Акустические панели', 'Text' => 'Элементы, связанные с акустической задачей и отделкой помещения.', 'Url' => '/services/decorative-finishing'],
-        ['Title' => 'Мягкая и корпусная мебель', 'Text' => 'Изделия и детали по размерам и задачам конкретного проекта.', 'Url' => '/custom-furniture'],
+        ['Title' => 'Столярная и корпусная мебель', 'Text' => 'Изделия и детали по размерам и задачам конкретного проекта.', 'Url' => '/custom-furniture'],
     ],
 ]);
 $partners = Content::block($page, 'Partners', [
@@ -180,18 +190,19 @@ $paragraphs = static fn (string $text): array => array_filter(array_map('trim', 
         </div>
         <div data-reveal>
             <ul class="service-list">
-                <?php foreach ($services as $index => $service): ?>
+                <?php foreach ($servicesBlock->Items as $index => $item): ?>
+                    <?php $thumb = $serviceThumbs[$item['Url'] ?? ''] ?? null; ?>
                     <li>
-                        <a class="service-row" href="/<?= Html::encode($service->page->Slug) ?>">
+                        <a class="service-row" href="<?= Html::encode($item['Url'] ?? '/services') ?>">
                             <span class="num"><?= Ui::num($index + 1) ?></span>
                             <span class="frame service-row__thumb">
-                                <?php if ($service->image): ?>
-                                    <img src="<?= Html::encode($service->image->getUrl()) ?>" alt="" loading="lazy">
+                                <?php if ($thumb): ?>
+                                    <img src="<?= Html::encode($thumb->getUrl()) ?>" alt="" loading="lazy">
                                 <?php endif; ?>
                             </span>
                             <span class="service-row__body">
-                                <span class="service-row__title"><?= Html::encode($service->Name) ?></span>
-                                <span class="service-row__text" style="display:block"><?= Html::encode($service->ShortDescription) ?></span>
+                                <span class="service-row__title"><?= Html::encode($item['Title'] ?? '') ?></span>
+                                <span class="service-row__text" style="display:block"><?= Html::encode($item['Text'] ?? '') ?></span>
                             </span>
                             <span class="service-row__arrow"><?= Ui::arrow() ?></span>
                         </a>

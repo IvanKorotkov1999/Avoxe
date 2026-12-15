@@ -9,6 +9,7 @@
  * @var app\modules\service\models\Service|null $service
  */
 
+use app\helpers\Ui;
 use app\modules\admin\components\Form;
 use app\modules\admin\controllers\PageController;
 use yii\helpers\Html;
@@ -21,6 +22,22 @@ $itemHtml = static function (string $code, int|string $index, array $keys, array
     foreach ($keys as $key => $label) {
         $name = "Blocks[$code][Items][$index][$key]";
         $value = (string) ($item[$key] ?? '');
+        if ($key === 'Photos') {
+            $thumbs = '';
+            foreach (preg_split('/\s+/', trim($value)) ?: [] as $line) {
+                $url = Ui::photos($line)[0] ?? null;
+                if ($url !== null) {
+                    $thumbs .= '<span class="photos__item" data-line="' . Html::encode($line) . '"><img src="' . Html::encode($url) . '" alt="" loading="lazy">'
+                        . '<button type="button" data-photo="remove" title="Убрать фото">×</button></span>';
+                }
+            }
+            $html .= '<div class="photos" style="grid-column:1/-1"><label>' . Html::encode($label) . '</label>'
+                . Html::textarea($name, $value, ['hidden' => true])
+                . '<div class="photos__list">' . $thumbs . '</div>'
+                . '<input type="file" accept="image/jpeg,image/png,image/webp" multiple name="' . Html::encode("Blocks[$code][Items][$index][Upload][]") . '">'
+                . '<p class="hint">На сайте видны два фото сразу, остальные листаются стрелкой и открываются в галерее. Новые фото добавятся после сохранения.</p></div>';
+            continue;
+        }
         $html .= '<div><label>' . Html::encode($label) . '</label>' . ($key === 'Text'
             ? Html::textarea($name, $value, ['class' => 'input', 'rows' => 2])
             : Html::textInput($name, $value, ['class' => 'input'])) . '</div>';
@@ -59,6 +76,9 @@ $itemHtml = static function (string $code, int|string $index, array $keys, array
     </div>
 
     <h2 style="margin-top:26px">Блоки страницы</h2>
+    <?php if (!empty($errors['Blocks'])): ?>
+        <div class="card" style="color:#b42318">Фото не загружено — <?= Html::encode($errors['Blocks']) ?></div>
+    <?php endif; ?>
     <?php if (!$blocks): ?>
         <div class="card muted">
             <?= $page->IsPublished
