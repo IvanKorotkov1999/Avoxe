@@ -8,12 +8,13 @@
  *
  * @var yii\web\View $this
  * @var app\modules\page\models\Page $page
+ * @var string $defaultText   optional text shown until the page is edited in the CMS
  */
 
 use app\components\Content;
 use yii\helpers\Html;
 
-$content = Content::block($page, 'Content', ['Label' => 'AVOXE CINEMA', 'Text' => '']);
+$content = Content::block($page, 'Content', ['Label' => 'AVOXE CINEMA', 'Text' => $defaultText ?? '']);
 
 $html = '';
 foreach (preg_split('/\n\s*\n/u', trim(str_replace("\r\n", "\n", (string) $content->Text))) as $chunk) {
