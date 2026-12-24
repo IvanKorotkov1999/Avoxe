@@ -433,3 +433,178 @@
     }
   }
 }
+
+// ---------------------------------------------------------------------------
+// Info pages (warranty, delivery, payment): numbered facts and numbered rows
+// ---------------------------------------------------------------------------
+.facts {
+  padding-top: fluid(76, 56);
+  padding-bottom: fluid(76, 56);
+
+  &__text {
+    max-width: 802px;
+    margin-top: fluid(20, 14);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 25.9px;
+    color: var(--color-text);
+  }
+  &__grid {
+    display: grid;
+    margin-top: fluid(38, 28);
+    border-top: 1px solid #393939;
+
+    // Two columns read top to bottom: 01 and 02 on the left, 03 and 04 on the right.
+    &--2 {
+      grid-auto-flow: column;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, auto);
+      column-gap: 34px;
+    }
+    &--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: fluid(88, 32);
+      margin-right: calc(var(--gutter) * -1);
+
+      .facts__item {
+        min-height: 117px;
+      }
+      .facts__note {
+        max-width: 290px;
+        margin-top: 20px;
+        line-height: 21px;
+      }
+    }
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: 47px minmax(0, 1fr);
+    align-content: start;
+    min-height: 86px;
+    padding: 17px 16px 14px 0;
+    border-bottom: 1px solid #393939;
+  }
+  &__num {
+    padding-top: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 14px;
+    color: var(--color-accent);
+  }
+  &__title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 21.6px;
+    color: var(--color-text);
+  }
+  &__note {
+    margin-top: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20.4px;
+    color: var(--color-text);
+  }
+
+  @include tablet-down {
+    &__grid--4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-right: 0;
+    }
+  }
+  @include mobile {
+    &__grid--2,
+    &__grid--4 {
+      grid-auto-flow: row;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+    &__item,
+    &__grid--4 .facts__item {
+      min-height: 0;
+    }
+  }
+}
+
+.rows {
+  padding-top: fluid(76, 56);
+  padding-bottom: fluid(76, 56);
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  &__aside {
+    flex: none;
+    max-width: 350px;
+    margin-top: fluid(44, 0);
+    font-size: 14px;
+    line-height: 23.8px;
+    text-align: right;
+    color: #b0b0b0;
+  }
+  &__list {
+    margin-top: fluid(38, 28);
+    border-top: 1px solid #494949;
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 598fr) minmax(0, 1096fr);
+    align-items: center;
+    min-height: 86px;
+    padding: 12px 0;
+    border-bottom: 1px solid #393939;
+  }
+  &__num {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 14px;
+    color: var(--color-accent);
+  }
+  &__title {
+    padding-right: 24px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 23.4px;
+    color: var(--color-text);
+  }
+  &__text {
+    max-width: 790px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 23.4px;
+    color: var(--color-text);
+  }
+
+  @include tablet-down {
+    &__head {
+      flex-direction: column;
+      gap: 16px;
+    }
+    &__aside {
+      max-width: none;
+      margin-top: 0;
+      text-align: left;
+    }
+  }
+  @include mobile {
+    &__item {
+      grid-template-columns: 36px minmax(0, 1fr);
+      align-items: start;
+      row-gap: 8px;
+      padding: 18px 0;
+    }
+    &__num {
+      padding-top: 5px;
+    }
+    &__text {
+      grid-column: 2;
+    }
+  }
+}
+
+.geo {
+  padding-top: fluid(96, 56);
+  padding-bottom: fluid(96, 56);
+}
