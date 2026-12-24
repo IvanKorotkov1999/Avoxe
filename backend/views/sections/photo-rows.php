@@ -18,9 +18,18 @@ $offset = empty($flipFirst) ? 0 : 1;
 ?>
 <section class="section makes<?= !empty($mod) ? ' ' . $mod : '' ?>">
     <?php if ($block->Title): ?>
-        <div class="heading" data-reveal>
-            <p class="eyebrow"><?= Html::encode($block->Label) ?></p>
-            <h2 class="h2"><?= Ui::lines($block->Title) ?></h2>
+        <div class="makes__head" data-reveal>
+            <div class="heading">
+                <p class="eyebrow"><?= Html::encode($block->Label) ?></p>
+                <h2 class="h2"><?= Ui::lines($block->Title) ?></h2>
+            </div>
+            <?php if (!empty($anchor)): ?>
+                <nav class="chips makes__chips" aria-label="<?= Html::encode($block->Label) ?>">
+                    <?php foreach ($block->Items as $index => $item): ?>
+                        <a class="chip" href="#<?= Html::encode($anchor) ?>-<?= $index + 1 ?>"><?= Html::encode(str_replace("\n", ' ', $item['Chip'] ?? '') ?: str_replace("\n", ' ', $item['Title'] ?? '')) ?></a>
+                    <?php endforeach; ?>
+                </nav>
+            <?php endif; ?>
         </div>
     <?php endif; ?>
     <div class="makes__rows">
@@ -30,7 +39,7 @@ $offset = empty($flipFirst) ? 0 : 1;
             $title = (string) ($item['Title'] ?? '');
             $gallery = Json::htmlEncode($photos);
             ?>
-            <article class="makes__row<?= ($index + $offset) % 2 ? ' makes__row--flip' : '' ?>" data-reveal data-pair-slider>
+            <article class="makes__row<?= ($index + $offset) % 2 ? ' makes__row--flip' : '' ?>"<?= !empty($anchor) ? ' id="' . Html::encode($anchor) . '-' . ($index + 1) . '"' : '' ?> data-reveal data-pair-slider>
                 <div class="makes__info">
                     <div class="makes__copy">
                         <h3 class="makes__title"><?= Ui::lines($title) ?></h3>

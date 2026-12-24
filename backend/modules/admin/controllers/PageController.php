@@ -23,7 +23,7 @@ class PageController extends AdminController
         'Label' => 'Надзаголовок', 'Title' => 'Заголовок', 'Subtitle' => 'Подзаголовок', 'Text' => 'Текст',
         'LinkText' => 'Текст ссылки / кнопки', 'LinkUrl' => 'Адрес ссылки',
     ];
-    public const ITEM_KEYS = ['Title' => 'Заголовок', 'Text' => 'Текст', 'Url' => 'Ссылка', 'Label' => 'Метка', 'Value' => 'Значение', 'Photos' => 'Фотографии'];
+    public const ITEM_KEYS = ['Title' => 'Заголовок', 'Text' => 'Текст', 'Url' => 'Ссылка', 'Label' => 'Метка', 'Value' => 'Значение', 'Photos' => 'Фотографии', 'Chip' => 'Короткое название'];
 
     /** Readable names of the blocks; a block without a name here is shown by its code. */
     public const BLOCK_NAMES = [
@@ -32,7 +32,7 @@ class PageController extends AdminController
         'Lead' => 'Форма заявки', 'Stages' => 'Этапы', 'Steps' => 'Шаги', 'Related' => 'Связанные услуги',
         'Brands' => 'Бренды', 'Components' => 'Компоненты', 'Docs' => 'Документация', 'Banner' => 'Баннер',
         'Content' => 'Текст страницы', 'Cycle' => 'Цикл работ', 'Partners' => 'Партнёры и бренды', 'List' => 'Список', 'Scenarios' => 'Сценарии', 'Advantages' => 'Преимущества', 'Cta' => 'Призыв к действию',
-        'Makes' => 'Что создаём', 'Catalog' => 'Каталог', 'Choice' => 'Выбор модели', 'Gallery' => 'Галерея',
+        'Makes' => 'Что создаём', 'Catalog' => 'Каталог', 'Choice' => 'Выбор модели', 'Gallery' => 'Галерея', 'History' => 'История компании',
     ];
     /** Blocks shared by many pages are declared first by the views but sit at the bottom of the page. */
     private const LAST_BLOCKS = ['Lead', 'Faq'];
