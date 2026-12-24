@@ -48,8 +48,9 @@
 .banner--production {
   min-height: fluid(814, 420);
 
+  // The craftsman's head is near the top edge of the photo: keep it in the frame.
   .banner__bg {
-    object-position: center 40%;
+    object-position: center 14%;
     transform: none;
   }
   &::before {
@@ -69,10 +70,15 @@
       margin-left: 0;
     }
   }
+  @include mobile {
+    .banner__bg {
+      object-position: 25% 14%;
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
-// Production: company history as a timeline that snakes through two rows
+// Production: company history as a timeline that snakes through the rows
 // ---------------------------------------------------------------------------
 .history {
   padding-top: fluid(103, 56);

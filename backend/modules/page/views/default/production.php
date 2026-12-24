@@ -109,8 +109,26 @@ foreach ($gallery->Items as $item) {
         <h2 class="h2"><?= Ui::lines($history->Title) ?></h2>
     </div>
     <div class="history__body" data-reveal>
-        <svg class="history__line" viewBox="0 0 1838 544" preserveAspectRatio="none" fill="none" aria-hidden="true">
-            <path d="M36 0.5H1817.5C1828.5 0.5 1837.5 9.5 1837.5 20.5V252C1837.5 263 1828.5 272 1817.5 272H20.5C9.5 272 0.5 281 0.5 292V523.5C0.5 534.5 9.5 543.5 20.5 543.5H1837.5" stroke="currentColor" vector-effect="non-scaling-stroke"/>
+        <?php
+        // The line snakes through the rows of four: along the top of each row, down the right
+        // or the left side in turn, and under the last row.
+        $rows = max(1, (int) ceil(count($history->Items) / 4));
+        $rowHeight = 272;
+        $height = $rows * $rowHeight;
+        $path = 'M36 0.5H1817.5';
+        for ($row = 0; $row < $rows; $row++) {
+            $top = $row === 0 ? 0.5 : $row * $rowHeight;
+            $bottom = $row === $rows - 1 ? $height - 0.5 : ($row + 1) * $rowHeight;
+            $isLast = $row === $rows - 1;
+            if ($row % 2 === 0) {
+                $path .= sprintf('C1828.5 %1$s 1837.5 %2$s 1837.5 %3$sV%4$sC1837.5 %5$s 1828.5 %6$s 1817.5 %6$sH%7$s', $top, $top + 9, $top + 20, $bottom - 20, $bottom - 9, $bottom, $isLast ? 0.5 : 20.5);
+            } else {
+                $path .= sprintf('C9.5 %1$s 0.5 %2$s 0.5 %3$sV%4$sC0.5 %5$s 9.5 %6$s 20.5 %6$sH%7$s', $top, $top + 9, $top + 20, $bottom - 20, $bottom - 9, $bottom, $isLast ? 1837.5 : 1817.5);
+            }
+        }
+        ?>
+        <svg class="history__line" viewBox="0 0 1838 <?= $height ?>" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="<?= $path ?>" stroke="currentColor" vector-effect="non-scaling-stroke"/>
         </svg>
         <ol class="history__grid">
             <?php foreach ($history->Items as $item): ?>
