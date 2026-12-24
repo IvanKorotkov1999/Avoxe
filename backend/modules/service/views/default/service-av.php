@@ -94,7 +94,12 @@ $logos = [
     'shade' => [72, 0.06],
     'crumbs' => $crumbs,
 ]) ?>
-<?= $this->render('@app/views/sections/feature-list', ['block' => $components, 'image' => 'av-components.webp', 'imageOpacity' => 0.7, 'tall' => true]) ?>
+<?= $this->render('@app/views/sections/feature-list', ['block' => $components, 'image' => 'av-components.webp', 'imageOpacity' => 0.7, 'tall' => true,
+    'imageSize' => [1500, 1000],
+    'drivers' => [
+        [573, 349, 76, 'bass'], [581, 561, 76, 'bass'], [573, 168, 38, 'mid'],
+        [931, 349, 76, 'bass'], [926, 561, 76, 'bass'], [928, 168, 38, 'mid'],
+    ]]) ?>
 <?= $this->render('@app/views/sections/stages', ['block' => $stages, 'alt' => true]) ?>
 
 <section class="section brands">
