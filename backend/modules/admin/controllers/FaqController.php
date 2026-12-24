@@ -29,13 +29,13 @@ class FaqController extends CrudController
             'Question' => ['label' => 'Вопрос', 'required' => true, 'max' => 500, 'wide' => true],
             'Answer' => ['label' => 'Ответ', 'type' => 'textarea', 'rows' => 7, 'required' => true, 'wide' => true],
             'SortOrder' => ['label' => 'Порядок', 'type' => 'number', 'hint' => 'Меньше число — выше в списке.', 'default' => 100],
-            'IsOnHome' => ['label' => 'Показывать на главной и страницах услуг', 'type' => 'bool', 'default' => 1],
+            'IsOnHome' => ['label' => 'Входит в короткий список', 'type' => 'bool', 'default' => 1, 'hint' => 'Общий список показывается на страницах, у которых ещё нет своих вопросов. Свои вопросы страницы задаются в «Страницы» → блок «Вопросы и ответы». Короткий список — для всех страниц, полный — для страницы «Вопросы и ответы».'],
             'IsVisible' => ['label' => 'Показывать на сайте', 'type' => 'bool', 'default' => 1],
         ];
     }
 
     protected function columns(): array
     {
-        return ['Question' => 'Вопрос', 'SortOrder' => 'Порядок', 'IsOnHome' => 'На главной', 'IsVisible' => 'Показан'];
+        return ['Question' => 'Вопрос', 'SortOrder' => 'Порядок', 'IsOnHome' => 'В коротком списке', 'IsVisible' => 'Показан'];
     }
 }

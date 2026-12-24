@@ -35,6 +35,8 @@ class PageController extends AdminController
         'Makes' => 'Что создаём', 'Catalog' => 'Каталог', 'Choice' => 'Выбор модели', 'Gallery' => 'Галерея', 'History' => 'История компании',
         'Intro' => 'Вступление', 'Cover' => 'Что покрывает гарантия', 'Terms' => 'Условия', 'Geography' => 'География',
     ];
+    /** Blocks whose items are named differently. */
+    private const BLOCK_ITEM_KEYS = ['Faq' => ['Title' => 'Вопрос', 'Text' => 'Ответ']];
     /** Blocks shared by many pages are declared first by the views but sit at the bottom of the page. */
     private const LAST_BLOCKS = ['Lead', 'Faq'];
 
@@ -139,7 +141,7 @@ class PageController extends AdminController
             $blocks[$code] = [
                 'values' => $values,
                 'items' => !empty($items) ? array_values($items) : $defaultItems,
-                'itemKeys' => $this->itemKeys($defaultItems ?: (array) $items),
+                'itemKeys' => $this->itemKeys($defaultItems ?: (array) $items, (string) $code),
                 'isEdited' => $row !== null,
             ];
         }
@@ -279,12 +281,12 @@ class PageController extends AdminController
     }
 
     /** @return array<string, string> key => label for the columns of repeated items */
-    private function itemKeys(array $items): array
+    private function itemKeys(array $items, string $code = ''): array
     {
         $keys = [];
         foreach ($items as $item) {
             foreach (array_keys((array) $item) as $key) {
-                $keys[$key] = self::ITEM_KEYS[$key] ?? $key;
+                $keys[$key] = self::BLOCK_ITEM_KEYS[$code][$key] ?? self::ITEM_KEYS[$key] ?? $key;
             }
         }
         return $keys;

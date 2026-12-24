@@ -37,6 +37,10 @@ class Content
             $defaults
         );
 
+        // Remembered for blocks whose default items are known only where they are rendered.
+        $block->Owner = $page;
+        $block->Code = $code;
+
         if ($page) {
             // A view may declare a block twice (shared defaults, then its own): the later texts win.
             self::$declared[$page->Id][$code] = array_merge(self::$declared[$page->Id][$code] ?? [], $defaults);
@@ -62,6 +66,23 @@ class Content
         $block->Media = $stored->media;
 
         return $block;
+    }
+
+    /**
+     * Items of a block whose defaults come from a shared list (the questions of the FAQ section):
+     * the page shows the shared list until its own items are saved in the CMS.
+     *
+     * @param array<int, array<string, string>> $defaults
+     * @return array<int, array<string, string>>
+     */
+    public static function items(object $block, array $defaults): array
+    {
+        $page = $block->Owner ?? null;
+        if ($page && empty(self::$declared[$page->Id][$block->Code]['Items'])) {
+            self::$declared[$page->Id][$block->Code]['Items'] = $defaults;
+        }
+
+        return $block->Items ?: $defaults;
     }
 
     /** @return array<string, PageBlock> */
