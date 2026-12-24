@@ -43,7 +43,10 @@ class DefaultController extends SiteController
 
         return $this->render(is_file($view) ? $page->Template : 'stub', [
             'page' => $page,
-            'faq' => Faq::find()->where(['IsVisible' => 1, 'IsOnHome' => 1])->orderBy('SortOrder')->all(),
+            // The FAQ page lists every question, the other pages only the ones chosen for the short list.
+            'faq' => Faq::find()->where(['IsVisible' => 1])
+                ->andFilterWhere(['IsOnHome' => $page->Code === 'Faq' ? null : 1])
+                ->orderBy('SortOrder')->all(),
         ]);
     }
 

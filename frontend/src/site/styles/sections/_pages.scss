@@ -176,3 +176,260 @@
     margin-top: 0;
   }
 }
+
+// ---------------------------------------------------------------------------
+// First screen without a photo: lined dark background, optional picture or form on the right
+// ---------------------------------------------------------------------------
+.hero--plain {
+  background:
+    radial-gradient(55% 42% at 63% 50%, rgba(180, 151, 112, 0.1) 0%, rgba(180, 151, 112, 0) 78%),
+    repeating-linear-gradient(to top, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0) calc(11.538% - 1px), rgba(255, 255, 255, 0.035) calc(11.538% - 1px), rgba(255, 255, 255, 0.035) 11.538%),
+    linear-gradient(118.5deg, #1c1d1c 0%, #121312 48%, #090909 100%);
+
+  &::before {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.06) 75%);
+  }
+  .hero__art {
+    position: absolute;
+    top: 50%;
+    left: 54.4%;
+    width: fluid(727, 380);
+    opacity: 0.15;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  @include tablet-down {
+    .hero__art {
+      left: auto;
+      right: -40px;
+    }
+  }
+  @include mobile {
+    .hero__art {
+      top: 34%;
+      width: 260px;
+    }
+  }
+}
+.hero--aside {
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-right: fluid(18, 18);
+
+  .hero__content {
+    flex: 1;
+    min-width: 0;
+    padding-top: fluid(74, 20);
+  }
+  .hero__title {
+    white-space: nowrap;
+  }
+  .hero__text {
+    max-width: 729px;
+  }
+  .hero__aside {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    width: 51.67vw;
+    max-width: 992px;
+    background: rgba(8, 8, 8, 0.6);
+  }
+  @include tablet-down {
+    flex-direction: column;
+    align-items: stretch;
+    padding-right: var(--gutter);
+
+    .hero__content {
+      padding-top: 0;
+    }
+    .hero__title {
+      white-space: normal;
+    }
+    .hero__aside {
+      width: auto;
+      max-width: none;
+    }
+  }
+  @include mobile {
+    padding-bottom: 32px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Contacts
+// ---------------------------------------------------------------------------
+.contacts {
+  padding-top: fluid(47, 28);
+  padding-bottom: fluid(161, 56);
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 818fr) minmax(0, 908fr);
+    column-gap: fluid(120, 40);
+    align-items: start;
+    margin-top: fluid(56, 28);
+    margin-right: calc(var(--gutter) * -1);
+  }
+  &__text {
+    margin-top: fluid(22, 14);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 25.9px;
+    color: var(--color-text);
+  }
+  &__socials {
+    margin-top: fluid(43, 24);
+  }
+  &__list {
+    margin-top: fluid(98, 24);
+    border-top: 1px solid #444;
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: center;
+    min-height: 56px;
+    padding-right: var(--gutter);
+    border-bottom: 1px solid #393939;
+
+    dt {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+    dd {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--color-text);
+    }
+    a {
+      transition: color 0.3s var(--ease);
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  @include tablet-down {
+    &__body {
+      grid-template-columns: minmax(0, 1fr);
+      margin-right: 0;
+    }
+    &__row {
+      padding-right: 0;
+    }
+  }
+  @include mobile {
+    &__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 12px 0;
+
+      dd {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 404 and other errors
+// ---------------------------------------------------------------------------
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: fluid(120, 56);
+  padding-bottom: fluid(150, 64);
+  text-align: center;
+
+  &__code {
+    font-size: clamp(120px, 11.46vw, 220px);
+    font-weight: 500;
+    line-height: 0.85;
+    letter-spacing: -0.08em;
+    // The tight tracking pulls the last digit left; keep the number optically centred.
+    margin-right: 0.08em;
+    color: var(--color-accent);
+  }
+  &__label {
+    margin-top: fluid(18, 12);
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.87px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  &__title {
+    max-width: 1453px;
+    margin-top: fluid(30, 16);
+    font-size: clamp(30px, 3.75vw, 72px);
+    font-weight: 400;
+    line-height: 1.22;
+    color: var(--color-text);
+  }
+  &__text {
+    margin-top: fluid(48, 20);
+    font-size: 16px;
+    line-height: 1.4;
+    color: #f2f2f2;
+  }
+  &__links {
+    display: grid;
+    grid-template-columns: repeat(4, 216px);
+    gap: 12px;
+    margin-top: fluid(45, 28);
+  }
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 109px;
+    padding-top: 22px;
+    border-top: 1px solid #444;
+    transition: border-color 0.3s var(--ease);
+
+    &:hover {
+      border-color: var(--color-text);
+
+      .not-found__name {
+        color: #fff;
+      }
+    }
+  }
+  &__num {
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--color-accent);
+  }
+  &__name {
+    margin-top: 15px;
+    font-size: 16px;
+    line-height: 22.4px;
+    color: var(--color-text);
+    transition: color 0.3s var(--ease);
+  }
+  &__note {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 18.7px;
+    color: #999;
+  }
+
+  @include tablet-down {
+    &__links {
+      grid-template-columns: repeat(2, minmax(0, 216px));
+    }
+  }
+  @include mobile {
+    &__links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+    }
+  }
+}
