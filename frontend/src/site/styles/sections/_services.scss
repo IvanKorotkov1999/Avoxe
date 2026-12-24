@@ -820,3 +820,18 @@
   22%, 72% { transform: scale(1.55); opacity: 0; }
   49.9%, 100% { transform: scale(1.55); opacity: 0; }
 }
+
+// The speakers take the whole column, larger than the other tall illustrations.
+.feature-list--speakers {
+  @include desktop {
+    .feature-list__image {
+      width: 94%;
+      margin-left: 0;
+    }
+  }
+  @include tablet-down {
+    .feature-list__image {
+      max-width: 520px;
+    }
+  }
+}

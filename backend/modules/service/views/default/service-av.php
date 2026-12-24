@@ -94,7 +94,7 @@ $logos = [
     'shade' => [72, 0.06],
     'crumbs' => $crumbs,
 ]) ?>
-<?= $this->render('@app/views/sections/feature-list', ['block' => $components, 'image' => 'av-components.webp', 'imageOpacity' => 0.7, 'tall' => true,
+<?= $this->render('@app/views/sections/feature-list', ['block' => $components, 'image' => 'av-speakers.webp', 'imageOpacity' => 0.7, 'tall' => true, 'mod' => 'feature-list--speakers',
     'imageSize' => [1500, 1000],
     'drivers' => [
         [573, 349, 76, 'bass'], [581, 561, 76, 'bass'], [573, 168, 38, 'mid'],
