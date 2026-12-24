@@ -60,3 +60,21 @@ export function initSliders(): void {
     render()
   })
 }
+
+/**
+ * Row of photos shown two at a time: [data-pair-slider] with a scrollable [data-pair-track]
+ * and a [data-pair-next] button that shows the next pair and returns to the start at the end.
+ */
+export function initPairSliders(): void {
+  document.querySelectorAll<HTMLElement>('[data-pair-slider]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-pair-track]')
+    const next = root.querySelector<HTMLElement>('[data-pair-next]')
+    if (!track || !next) return
+
+    next.addEventListener('click', () => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4
+      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + track.clientWidth + gap, behavior: 'smooth' })
+    })
+  })
+}

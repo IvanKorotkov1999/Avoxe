@@ -87,6 +87,13 @@ document.addEventListener('submit', function (e) {
     if (q && !confirm(q)) e.preventDefault();
 });
 document.addEventListener('click', function (e) {
+    var photo = e.target.closest('[data-photo="remove"]');
+    if (!photo) return;
+    var thumb = photo.parentNode, field = thumb.closest('.photos').querySelector('textarea');
+    field.value = field.value.split(/\s+/).filter(function (line) { return line && line !== thumb.getAttribute('data-line'); }).join('\n');
+    thumb.remove();
+});
+document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-item]');
     if (!b) return;
     var act = b.getAttribute('data-item');

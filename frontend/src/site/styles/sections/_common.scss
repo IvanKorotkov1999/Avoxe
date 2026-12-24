@@ -253,6 +253,42 @@
     line-height: 1;
     color: var(--color-text);
   }
+  &--set img {
+    max-height: calc(100vh - 110px);
+    cursor: pointer;
+  }
+  &__nav {
+    position: absolute;
+    top: 50%;
+    width: 56px;
+    height: 72px;
+    margin-top: -36px;
+    font-size: 44px;
+    font-weight: 200;
+    line-height: 1;
+    color: var(--color-text);
+
+    &--prev {
+      left: 8px;
+    }
+    &--next {
+      right: 8px;
+    }
+    &:hover {
+      color: #fff;
+    }
+  }
+  &__count {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    font-size: 13px;
+    letter-spacing: 1.1px;
+    text-align: center;
+    color: #9b9b9b;
+    pointer-events: none;
+  }
 }
 
 // ---------------------------------------------------------------------------

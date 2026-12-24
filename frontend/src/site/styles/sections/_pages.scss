@@ -1,0 +1,610 @@
+@use '../tokens' as *;
+
+// ---------------------------------------------------------------------------
+// Production: chips next to the heading of the photo rows
+// ---------------------------------------------------------------------------
+.makes__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px fluid(40, 24);
+
+  .makes__chips {
+    flex: none;
+    justify-content: flex-end;
+    gap: 12px 16px;
+    margin: 0;
+  }
+  @include tablet-down {
+    display: block;
+
+    .makes__chips {
+      justify-content: flex-start;
+      margin: 24px 0 0;
+    }
+  }
+  @include mobile {
+    .makes__chips {
+      margin: 24px calc(var(--gutter) * -1) 0;
+    }
+  }
+}
+.makes--production {
+  padding-top: fluid(72, 56);
+  padding-bottom: fluid(135, 56);
+
+  .makes__rows {
+    margin-top: fluid(72, 28);
+  }
+
+  .makes__row {
+    scroll-margin-top: calc(var(--header-height) + 24px);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Production: wide photo that opens the workshop gallery
+// ---------------------------------------------------------------------------
+.banner--production {
+  min-height: fluid(814, 420);
+
+  .banner__bg {
+    object-position: center 40%;
+    transform: none;
+  }
+  &::before {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 20%, rgba(0, 0, 0, 0) 100%);
+  }
+  .banner__content {
+    margin-left: 44.6%;
+    padding-top: fluid(12, 0);
+  }
+  .makes__gallery {
+    margin-top: fluid(21, 16);
+  }
+  @include tablet-down {
+    align-items: flex-end;
+
+    .banner__content {
+      margin-left: 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Production: company history as a timeline that snakes through two rows
+// ---------------------------------------------------------------------------
+.history {
+  padding-top: fluid(103, 56);
+  padding-bottom: fluid(165, 56);
+
+  &__body {
+    position: relative;
+    margin: fluid(64, 32) calc(#{fluid(30, 0)} * -1) 0;
+    padding: 0 fluid(30, 0);
+    color: var(--color-accent);
+  }
+  &__line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  &__grid {
+    position: relative;
+    display: grid;
+    // The columns of the mockup are wider than a quarter: the last one runs into the page margin.
+    grid-template-columns: repeat(3, 26.52%) minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+  }
+  &__item {
+    position: relative;
+    min-height: fluid(272, 220);
+    padding: fluid(42, 28) fluid(40, 20) fluid(40, 28) 0;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
+  }
+  &__year {
+    font-size: fluid(46, 30);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.065em;
+    color: var(--color-text);
+  }
+  &__text {
+    max-width: 350px;
+    margin-top: fluid(14, 8);
+    font-size: 14px;
+    line-height: 19.8px;
+    color: var(--color-text-muted);
+  }
+
+  @include tablet-down {
+    &__body {
+      margin-inline: 0;
+      padding: 0;
+    }
+    &__line {
+      display: none;
+    }
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: auto;
+      margin-left: 6px;
+      border-left: 1px solid var(--color-accent);
+    }
+    &__item {
+      min-height: 0;
+      padding: 0 0 32px 28px;
+
+      &::before {
+        top: 12px;
+        left: -6.5px;
+      }
+      &:last-child {
+        padding-bottom: 0;
+      }
+    }
+    &__text {
+      max-width: 560px;
+    }
+  }
+}
+
+.cycle--production {
+  @include desktop {
+    padding-top: fluid(53, 40);
+    padding-bottom: fluid(63, 40);
+
+    .cycle__grid {
+      margin-top: fluid(59, 32);
+    }
+  }
+}
+.cycle--production .cycle__stage:nth-child(n + 5) {
+  @include desktop {
+    margin-top: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// First screen without a photo: lined dark background, optional picture or form on the right
+// ---------------------------------------------------------------------------
+.hero--plain {
+  background:
+    radial-gradient(55% 42% at 63% 50%, rgba(180, 151, 112, 0.1) 0%, rgba(180, 151, 112, 0) 78%),
+    repeating-linear-gradient(to top, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0) calc(11.538% - 1px), rgba(255, 255, 255, 0.035) calc(11.538% - 1px), rgba(255, 255, 255, 0.035) 11.538%),
+    linear-gradient(118.5deg, #1c1d1c 0%, #121312 48%, #090909 100%);
+
+  &::before {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.06) 75%);
+  }
+  .hero__art {
+    position: absolute;
+    top: 50%;
+    left: 54.4%;
+    width: fluid(727, 380);
+    opacity: 0.15;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  @include tablet-down {
+    .hero__art {
+      left: auto;
+      right: -40px;
+    }
+  }
+  @include mobile {
+    .hero__art {
+      top: 34%;
+      width: 260px;
+    }
+  }
+}
+.hero--aside {
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-right: fluid(18, 18);
+
+  .hero__content {
+    flex: 1;
+    min-width: 0;
+    padding-top: fluid(74, 20);
+  }
+  .hero__title {
+    white-space: nowrap;
+  }
+  .hero__text {
+    max-width: 729px;
+  }
+  .hero__aside {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    width: 51.67vw;
+    max-width: 992px;
+    background: rgba(8, 8, 8, 0.6);
+  }
+  @include tablet-down {
+    flex-direction: column;
+    align-items: stretch;
+    padding-right: var(--gutter);
+
+    .hero__content {
+      padding-top: 0;
+    }
+    .hero__title {
+      white-space: normal;
+    }
+    .hero__aside {
+      width: auto;
+      max-width: none;
+    }
+  }
+  @include mobile {
+    padding-bottom: 32px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Contacts
+// ---------------------------------------------------------------------------
+.contacts {
+  padding-top: fluid(47, 28);
+  padding-bottom: fluid(161, 56);
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 818fr) minmax(0, 908fr);
+    column-gap: fluid(120, 40);
+    align-items: start;
+    margin-top: fluid(56, 28);
+    margin-right: calc(var(--gutter) * -1);
+  }
+  &__text {
+    margin-top: fluid(22, 14);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 25.9px;
+    color: var(--color-text);
+  }
+  &__socials {
+    margin-top: fluid(43, 24);
+  }
+  &__list {
+    margin-top: fluid(98, 24);
+    border-top: 1px solid #444;
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: center;
+    min-height: 56px;
+    padding-right: var(--gutter);
+    border-bottom: 1px solid #393939;
+
+    dt {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+    dd {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--color-text);
+    }
+    a {
+      transition: color 0.3s var(--ease);
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  @include tablet-down {
+    &__body {
+      grid-template-columns: minmax(0, 1fr);
+      margin-right: 0;
+    }
+    &__row {
+      padding-right: 0;
+    }
+  }
+  @include mobile {
+    &__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 12px 0;
+
+      dd {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 404 and other errors
+// ---------------------------------------------------------------------------
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: fluid(120, 56);
+  padding-bottom: fluid(150, 64);
+  text-align: center;
+
+  &__code {
+    font-size: clamp(120px, 11.46vw, 220px);
+    font-weight: 500;
+    line-height: 0.85;
+    letter-spacing: -0.08em;
+    // The tight tracking pulls the last digit left; keep the number optically centred.
+    margin-right: 0.08em;
+    color: var(--color-accent);
+  }
+  &__label {
+    margin-top: fluid(18, 12);
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.87px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  &__title {
+    max-width: 1453px;
+    margin-top: fluid(30, 16);
+    font-size: clamp(30px, 3.75vw, 72px);
+    font-weight: 400;
+    line-height: 1.22;
+    color: var(--color-text);
+  }
+  &__text {
+    margin-top: fluid(48, 20);
+    font-size: 16px;
+    line-height: 1.4;
+    color: #f2f2f2;
+  }
+  &__links {
+    display: grid;
+    grid-template-columns: repeat(4, 216px);
+    gap: 12px;
+    margin-top: fluid(45, 28);
+  }
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 109px;
+    padding-top: 22px;
+    border-top: 1px solid #444;
+    transition: border-color 0.3s var(--ease);
+
+    &:hover {
+      border-color: var(--color-text);
+
+      .not-found__name {
+        color: #fff;
+      }
+    }
+  }
+  &__num {
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--color-accent);
+  }
+  &__name {
+    margin-top: 15px;
+    font-size: 16px;
+    line-height: 22.4px;
+    color: var(--color-text);
+    transition: color 0.3s var(--ease);
+  }
+  &__note {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 18.7px;
+    color: #999;
+  }
+
+  @include tablet-down {
+    &__links {
+      grid-template-columns: repeat(2, minmax(0, 216px));
+    }
+  }
+  @include mobile {
+    &__links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Info pages (warranty, delivery, payment): numbered facts and numbered rows
+// ---------------------------------------------------------------------------
+.facts {
+  padding-top: fluid(76, 56);
+  padding-bottom: fluid(76, 56);
+
+  &__text {
+    max-width: 802px;
+    margin-top: fluid(20, 14);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 25.9px;
+    color: var(--color-text);
+  }
+  &__grid {
+    display: grid;
+    margin-top: fluid(38, 28);
+    border-top: 1px solid #393939;
+
+    // Two columns read top to bottom: 01 and 02 on the left, 03 and 04 on the right.
+    &--2 {
+      grid-auto-flow: column;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, auto);
+      column-gap: 34px;
+    }
+    &--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: fluid(88, 32);
+      margin-right: calc(var(--gutter) * -1);
+
+      .facts__item {
+        min-height: 117px;
+      }
+      .facts__note {
+        max-width: 290px;
+        margin-top: 20px;
+        line-height: 21px;
+      }
+    }
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: 47px minmax(0, 1fr);
+    align-content: start;
+    min-height: 86px;
+    padding: 17px 16px 14px 0;
+    border-bottom: 1px solid #393939;
+  }
+  &__num {
+    padding-top: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 14px;
+    color: var(--color-accent);
+  }
+  &__title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 21.6px;
+    color: var(--color-text);
+  }
+  &__note {
+    margin-top: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20.4px;
+    color: var(--color-text);
+  }
+
+  @include tablet-down {
+    &__grid--4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-right: 0;
+    }
+  }
+  @include mobile {
+    &__grid--2,
+    &__grid--4 {
+      grid-auto-flow: row;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+    &__item,
+    &__grid--4 .facts__item {
+      min-height: 0;
+    }
+  }
+}
+
+.rows {
+  padding-top: fluid(76, 56);
+  padding-bottom: fluid(76, 56);
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  &__aside {
+    flex: none;
+    max-width: 350px;
+    margin-top: fluid(44, 0);
+    font-size: 14px;
+    line-height: 23.8px;
+    text-align: right;
+    color: #b0b0b0;
+  }
+  &__list {
+    margin-top: fluid(38, 28);
+    border-top: 1px solid #494949;
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 598fr) minmax(0, 1096fr);
+    align-items: center;
+    min-height: 86px;
+    padding: 12px 0;
+    border-bottom: 1px solid #393939;
+  }
+  &__num {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 14px;
+    color: var(--color-accent);
+  }
+  &__title {
+    padding-right: 24px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 23.4px;
+    color: var(--color-text);
+  }
+  &__text {
+    max-width: 790px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 23.4px;
+    color: var(--color-text);
+  }
+
+  @include tablet-down {
+    &__head {
+      flex-direction: column;
+      gap: 16px;
+    }
+    &__aside {
+      max-width: none;
+      margin-top: 0;
+      text-align: left;
+    }
+  }
+  @include mobile {
+    &__item {
+      grid-template-columns: 36px minmax(0, 1fr);
+      align-items: start;
+      row-gap: 8px;
+      padding: 18px 0;
+    }
+    &__num {
+      padding-top: 5px;
+    }
+    &__text {
+      grid-column: 2;
+    }
+  }
+}
+
+.geo {
+  padding-top: fluid(96, 56);
+  padding-bottom: fluid(96, 56);
+}

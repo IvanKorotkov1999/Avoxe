@@ -53,6 +53,25 @@ class Ui
         return '/dist/img/' . ltrim($file, '/');
     }
 
+    /**
+     * Photos of a block item: one address per line. A bare file name is a picture shipped with
+     * the site, an address starting with "/" is an uploaded one.
+     *
+     * @return string[] addresses
+     */
+    public static function photos(?string $list): array
+    {
+        $photos = [];
+        foreach (preg_split('/\s+/', trim((string) $list)) ?: [] as $line) {
+            if (preg_match('~^/(uploads|dist/img)/[\w\-./]+$~', $line) && !str_contains($line, '..')) {
+                $photos[] = $line;
+            } elseif (preg_match('/^[\w\-]+\.(webp|jpg|jpeg|png)$/i', $line)) {
+                $photos[] = self::staticUrl($line);
+            }
+        }
+        return $photos;
+    }
+
     /** Converts line breaks of a CMS text into <br>, escaping everything else. */
     public static function lines(?string $text): string
     {
