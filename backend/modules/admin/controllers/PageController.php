@@ -227,7 +227,7 @@ class PageController extends AdminController
                 $clean = [];
                 foreach ($item as $key => $value) {
                     if (preg_match('/^\w{1,32}$/', (string) $key) && is_string($value)) {
-                        $clean[$key] = mb_substr(trim(str_replace("\r\n", "\n", $value)), 0, $key === 'Photos' ? 8000 : 2000);
+                        $clean[$key] = mb_substr(trim(str_replace("\r\n", "\n", $value)), 0, $key === 'Photos' ? 8000 : ($key === 'Text' ? 5000 : 2000));
                     }
                 }
                 // New photos of the item are appended to the ones kept in the form.
@@ -248,36 +248,6 @@ class PageController extends AdminController
         }
 
         return $errors;
-    }
-
-    /**
-     * Renders the public page once (the output is thrown away) to learn which blocks its
-     * view declares and what they say by default.
-     *
-     * @return array<string, array> block code => defaults
-     */
-    private function declaredBlocks(Page $page): array
-    {
-        Content::$declared = [];
-        $level = ob_get_level();
-        try {
-            $probe = new Request(['pathInfo' => $page->Slug, 'baseUrl' => '', 'scriptUrl' => '/index.php']);
-            $route = Yii::$app->urlManager->parseRequest($probe);
-            if ($route !== false) {
-                Yii::$app->runAction($route[0], $route[1]);
-            }
-        } catch (\Throwable $e) {
-            Yii::warning('Cannot read blocks of page ' . $page->Code . ': ' . $e->getMessage(), __METHOD__);
-        } finally {
-            while (ob_get_level() > $level) {
-                ob_end_clean();
-            }
-            // The public page registered its own title and meta tags; start the CMS page from a clean view.
-            Yii::$app->set('view', ['class' => \yii\web\View::class]);
-            $this->setView(Yii::$app->getView());
-        }
-
-        return Content::$declared[$page->Id] ?? [];
     }
 
     /** @return array<string, string> key => label for the columns of repeated items */

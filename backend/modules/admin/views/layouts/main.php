@@ -10,7 +10,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 
 $user = Yii::$app->user->identity;
-$controller = Yii::$app->controller->id;
+$controller = Yii::$app->controller->id === 'common-faq' ? 'faq' : Yii::$app->controller->id;
 $newLeads = (int) Lead::find()->where(['Status' => 'New'])->count();
 
 $menu = [

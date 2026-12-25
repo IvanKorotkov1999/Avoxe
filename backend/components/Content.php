@@ -78,7 +78,7 @@ class Content
     public static function items(object $block, array $defaults): array
     {
         $page = $block->Owner ?? null;
-        if ($page && empty(self::$declared[$page->Id][$block->Code]['Items'])) {
+        if ($page && !isset(self::$declared[$page->Id][$block->Code]['Items'])) {
             self::$declared[$page->Id][$block->Code]['Items'] = $defaults;
         }
 
