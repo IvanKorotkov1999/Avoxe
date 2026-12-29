@@ -50,7 +50,10 @@ class DefaultController extends SiteController
             'pageSizeParam' => false,
             'forcePageParam' => false,
             'route' => 'blog/default/articles',
-            'params' => array_filter(['topic' => $topic, 'q' => $q, 'page' => Yii::$app->request->get('page')], 'strlen'),
+            'params' => array_filter(
+                ['topic' => $topic, 'q' => $q, 'page' => Yii::$app->request->get('page')],
+                static fn ($value) => $value !== null && $value !== ''
+            ),
         ]);
 
         return $this->render('articles', [
