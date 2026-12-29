@@ -33,7 +33,7 @@ class PageController extends AdminController
         'Brands' => 'Бренды', 'Components' => 'Компоненты', 'Docs' => 'Документация', 'Banner' => 'Баннер',
         'Content' => 'Текст страницы', 'Cycle' => 'Цикл работ', 'Partners' => 'Партнёры и бренды', 'List' => 'Список', 'Scenarios' => 'Сценарии', 'Advantages' => 'Преимущества', 'Cta' => 'Призыв к действию',
         'Makes' => 'Что создаём', 'Catalog' => 'Каталог', 'Choice' => 'Выбор модели', 'Gallery' => 'Галерея', 'History' => 'История компании',
-        'Intro' => 'Вступление', 'Cover' => 'Что покрывает гарантия', 'Terms' => 'Условия', 'Geography' => 'География',
+        'Intro' => 'Вступление', 'Cover' => 'Что покрывает гарантия', 'Terms' => 'Условия', 'Geography' => 'География', 'Benefits' => 'Выгоды',
     ];
     /** Blocks whose items are named differently. */
     private const BLOCK_ITEM_KEYS = ['Faq' => ['Title' => 'Вопрос', 'Text' => 'Ответ']];

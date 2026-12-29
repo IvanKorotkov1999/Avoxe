@@ -4,7 +4,7 @@ import './styles/main.scss'
 import { initHeader } from './behaviors/header'
 import { initFaq } from './behaviors/faq'
 import { initReveal } from './behaviors/reveal'
-import { initPairSliders, initSliders } from './behaviors/slider'
+import { initPairSliders, initPhotoSliders, initSliders } from './behaviors/slider'
 import { initLightbox } from './behaviors/lightbox'
 import { rememberSource } from './behaviors/source'
 import { initAnalytics } from './behaviors/analytics'
@@ -18,6 +18,7 @@ initHeader()
 initFaq()
 initSliders()
 initPairSliders()
+initPhotoSliders()
 initLightbox()
 initReveal()
 mountIslands()

@@ -78,3 +78,23 @@ export function initPairSliders(): void {
     })
   })
 }
+
+/**
+ * One photo at a time with arrows over it.
+ * Markup: [data-photo-slider] with a scrolling [data-photo-track] and [data-photo-prev] / [data-photo-next].
+ * The arrows wrap around at the ends.
+ */
+export function initPhotoSliders(): void {
+  document.querySelectorAll<HTMLElement>('[data-photo-slider]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-photo-track]')
+    if (!track) return
+
+    const go = (dir: 1 | -1) => {
+      const last = track.scrollWidth - track.clientWidth
+      const target = track.scrollLeft + dir * track.clientWidth
+      track.scrollTo({ left: target > last + 4 ? 0 : target < -4 ? last : target, behavior: 'smooth' })
+    }
+    root.querySelector('[data-photo-prev]')?.addEventListener('click', () => go(-1))
+    root.querySelector('[data-photo-next]')?.addEventListener('click', () => go(1))
+  })
+}
