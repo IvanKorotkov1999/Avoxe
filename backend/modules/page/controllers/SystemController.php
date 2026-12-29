@@ -2,6 +2,7 @@
 
 namespace app\modules\page\controllers;
 
+use app\modules\blog\models\Post;
 use app\modules\page\models\Page;
 use app\modules\project\models\Project;
 use Yii;
@@ -104,6 +105,12 @@ class SystemController extends Controller
         }
         foreach (Project::find()->where(['IsPublished' => 1])->orderBy('SortOrder')->all() as $project) {
             $urls[] = [$host . '/projects/' . $project->Slug, $project->UpdatedAt];
+        }
+
+        foreach ([Post::TYPE_NEWS, Post::TYPE_ARTICLE] as $type) {
+            foreach (Post::published($type)->all() as $post) {
+                $urls[] = [$host . $post->getUrl(), $post->UpdatedAt];
+            }
         }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"

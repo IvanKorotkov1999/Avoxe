@@ -78,6 +78,31 @@ class Ui
         return nl2br(Html::encode((string) $text), false);
     }
 
+    /**
+     * Plain CMS text as HTML: an empty line starts a paragraph, a line starting with "## " is
+     * a subheading, lines starting with "- " make a list.
+     */
+    public static function prose(?string $text): string
+    {
+        $html = '';
+        foreach (preg_split('/\n\s*\n/u', trim(str_replace("\r\n", "\n", (string) $text))) ?: [] as $chunk) {
+            $lines = array_values(array_filter(array_map('trim', explode("\n", $chunk)), 'strlen'));
+            if (!$lines) {
+                continue;
+            }
+            if (str_starts_with($lines[0], '## ')) {
+                $html .= '<h2>' . Html::encode(substr(array_shift($lines), 3)) . '</h2>';
+            }
+            if ($lines && count(array_filter($lines, static fn ($line) => str_starts_with($line, '- '))) === count($lines)) {
+                $html .= '<ul><li>' . implode('</li><li>', array_map(static fn ($line) => Html::encode(substr($line, 2)), $lines)) . '</li></ul>';
+            } elseif ($lines) {
+                $html .= '<p>' . implode('<br>', array_map([Html::class, 'encode'], $lines)) . '</p>';
+            }
+        }
+
+        return $html;
+    }
+
     public static function phoneHref(string $phone): string
     {
         $digits = preg_replace('/\D+/', '', $phone);

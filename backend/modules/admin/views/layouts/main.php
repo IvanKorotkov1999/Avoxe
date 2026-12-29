@@ -20,6 +20,7 @@ $menu = [
     ['page', 'Страницы', ['/admin/page/index']],
     ['service', 'Услуги', ['/admin/service/index']],
     ['project', 'Проекты', ['/admin/project/index']],
+    ['post', 'Блог и статьи', ['/admin/post/index']],
     ['review', 'Отзывы', ['/admin/review/index']],
     ['faq', 'Вопросы и ответы', ['/admin/faq/index']],
     ['menu', 'Меню сайта', ['/admin/menu/index']],

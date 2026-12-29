@@ -66,6 +66,10 @@ return yii\helpers\ArrayHelper::merge($common['config'], [
                 'services/<slug:[\w\-]+>' => 'service/default/view',
                 'projects' => 'project/default/index',
                 'projects/<slug:[\w\-]+>' => 'project/default/view',
+                'blog' => 'blog/default/blog',
+                'blog/<slug:[\w\-]+>' => 'blog/default/news',
+                'articles' => 'blog/default/articles',
+                'articles/<slug:[\w\-]+>' => 'blog/default/article',
                 // Any other address is a CMS page looked up by its slug.
                 '<slug:[\w\-/]+>' => 'page/default/view',
             ],

@@ -1,12 +1,19 @@
 <?php
 
-/** @var app\modules\project\models\Project $model */
+/**
+ * Photo gallery of a project or a post.
+ *
+ * @var yii\db\ActiveRecord $model
+ */
 
+use app\modules\blog\models\Post;
+use app\modules\blog\models\PostMedia;
 use app\modules\project\models\ProjectMedia;
 use yii\helpers\Html;
 
-$gallery = $model->isNewRecord ? [] : ProjectMedia::find()
-    ->where(['ProjectId' => $model->Id])->with('media')->orderBy('SortOrder')->all();
+[$mediaClass, $ownerKey] = $model instanceof Post ? [PostMedia::class, 'PostId'] : [ProjectMedia::class, 'ProjectId'];
+$gallery = $model->isNewRecord ? [] : $mediaClass::find()
+    ->where([$ownerKey => $model->Id])->with('media')->orderBy('SortOrder')->all();
 ?>
 <div class="card">
     <h2>Галерея</h2>
