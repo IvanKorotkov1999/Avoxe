@@ -44,7 +44,8 @@ class DefaultController extends SiteController
     /** Single project (case) page. */
     public function actionView(string $slug): string
     {
-        $project = Project::findOne(['Slug' => $slug, 'IsPublished' => 1]);
+        $project = Project::find()->where(['Slug' => $slug, 'IsPublished' => 1])
+            ->with(['cover', 'gallery' => static fn ($query) => $query->orderBy('SortOrder')->with('media')])->one();
         if ($project === null) {
             throw new NotFoundHttpException('Проект не найден.');
         }
@@ -54,6 +55,10 @@ class DefaultController extends SiteController
             $project->cover?->getUrl()
         );
 
-        return $this->render('view', ['project' => $project]);
+        return $this->render('view', [
+            'project' => $project,
+            'faq' => Faq::find()
+                ->where(['IsVisible' => 1, 'IsOnHome' => 1])->orderBy('SortOrder')->all(),
+        ]);
     }
 }
